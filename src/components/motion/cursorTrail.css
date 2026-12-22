@@ -1,0 +1,38 @@
+/* Covers the screen under the header and never catches a click */
+.cursor-trail {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-tooltip);
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+  user-select: none;
+  /* Code always reads left to right, in Arabic too */
+  direction: ltr;
+}
+
+.cursor-trail__tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
+  color: var(--title-color);
+}
+
+/* A mix of solid and quiet tags gives the trail some depth */
+.cursor-trail__tag:nth-child(3n) {
+  font-size: var(--normal-font-size);
+}
+.cursor-trail__tag:nth-child(3n + 1) {
+  color: var(--text-color);
+}
+
+@media print {
+  .cursor-trail {
+    display: none;
+  }
+}
