@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import Reveal from "../motion/Reveal";
 import { BlogData } from "./blogData";
 import BlogItem from "./BlogItem";
 
@@ -111,7 +112,7 @@ const BlogList = () => {
     <>
       {/* Filter Section */}
       <div className="container">
-        <div className="blogs__filters">
+        <Reveal className="blogs__filters">
           {/* Search */}
           <div className="blogs__filter-group">
             <label htmlFor="blog-search" className="blogs__filter-label">
@@ -195,7 +196,7 @@ const BlogList = () => {
               <i className="uil uil-times"></i> {t("blogs.filter.clear")}
             </button>
           )}
-        </div>
+        </Reveal>
 
         {/* Results Count */}
         <div className="blogs__results">

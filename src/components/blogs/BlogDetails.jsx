@@ -1,6 +1,8 @@
-import React, { useEffect, useRef, useState, useMemo } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import Reveal from "../motion/Reveal";
+import SplitText from "../motion/SplitText";
 import { BlogData } from "./blogData";
 import BlogItem from "./BlogItem";
 import "./blogDetails.css";
@@ -10,7 +12,6 @@ const BlogDetails = () => {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const isArabic = i18n.language === "ar";
-  const sectionRef = useRef(null);
 
   const blogId = id ? parseInt(id) : null;
   const blog = blogId ? BlogData.find((b) => b.id === blogId) : null;
@@ -57,33 +58,6 @@ const BlogDetails = () => {
   }, [blog, t]);
 
   // Intersection Observer for animations
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      },
-      {
-        // Any visible part counts: 10% of a long page can be taller than a phone screen
-        threshold: 0,
-        rootMargin: '0px 0px -50px 0px',
-      }
-    );
-
-    const currentSection = sectionRef.current;
-    if (currentSection) {
-      observer.observe(currentSection);
-    }
-
-    return () => {
-      if (currentSection) {
-        observer.unobserve(currentSection);
-      }
-    };
-  }, []);
 
   // SEO Meta Tags
   useEffect(() => {
@@ -164,7 +138,7 @@ const BlogDetails = () => {
 
   if (!id || !blogId || !blog) {
     return (
-      <section ref={sectionRef} className="blog-details section">
+      <section className="blog-details section">
         <div className="container">
           <div className="blog-details__not-found">
             <h2>{t("blogs.notFound")}</h2>
@@ -178,7 +152,7 @@ const BlogDetails = () => {
   }
 
   return (
-    <section ref={sectionRef} className="blog-details section">
+    <section className="blog-details section">
       <div className="container blog-details__container">
         {/* Breadcrumbs */}
         <nav className="blog-details__breadcrumbs" aria-label="Breadcrumb">
@@ -335,7 +309,13 @@ const BlogDetails = () => {
         {/* Related Posts */}
         {relatedPosts.length > 0 && (
           <div className="blog-details__related">
-            <h2 className="blog-details__related-title">{t("blogs.relatedPosts")}</h2>
+            <Reveal
+              as="h2"
+              effect="title"
+              className="blog-details__related-title"
+            >
+              <SplitText text={t("blogs.relatedPosts")} />
+            </Reveal>
             <div className="blogs__container container grid">
               {relatedPosts.map((relatedBlog) => (
                 <BlogItem key={relatedBlog.id} blog={relatedBlog} />

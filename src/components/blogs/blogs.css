@@ -293,6 +293,11 @@ body.dark-theme .blog__tag {
   transform: translateX(0.25rem);
 }
 
+/* Posts move inside their own wrapper, so the hover lift stays independent */
+[data-reveal="card"]:has(> .blog__card) {
+  min-width: 0;
+}
+
 /*=============== BREAKPOINTS ===============*/
 /* For large devices */
 @media screen and (max-width: 992px) {
