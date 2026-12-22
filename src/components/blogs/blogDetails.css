@@ -456,6 +456,7 @@ body.dark-theme .blog-details__share {
 
 .blog-details__share-button--copy {
   background-color: var(--title-color);
+  color: var(--container-color);
 }
 
 .blog-details__share-button--copy:hover {

@@ -53,7 +53,7 @@ const BlogDetails = () => {
       if (currentCategory && bCategory === currentCategory) return true;
       if (currentTags.some(tag => bTags.includes(tag))) return true;
       return false;
-    }).slice(0, 3); // Limit to 3 related posts
+    }).slice(0, 4); // Two full rows on desktop
   }, [blog, t]);
 
   // Intersection Observer for animations
@@ -147,13 +147,12 @@ const BlogDetails = () => {
     const day = date.getDate();
     const year = date.getFullYear();
     
-    // Get month name and take first 3 characters
+    // Arabic months are written in full; English ones are cut to 3 letters
     if (isArabic) {
       const monthNames = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", 
                          "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
       const monthIndex = date.getMonth();
-      const shortMonth = monthNames[monthIndex].substring(0, 3);
-      return `${day} ${shortMonth} ${year}`;
+      return `${day} ${monthNames[monthIndex]} ${year}`;
     } else {
       const monthNames = ["January", "February", "March", "April", "May", "June",
                          "July", "August", "September", "October", "November", "December"];

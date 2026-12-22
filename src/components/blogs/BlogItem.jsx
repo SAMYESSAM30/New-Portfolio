@@ -1,6 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import "./blogs.css";
 
 const BlogItem = ({ blog }) => {
   const { t, i18n } = useTranslation();
@@ -11,13 +12,12 @@ const BlogItem = ({ blog }) => {
     const day = date.getDate();
     const year = date.getFullYear();
     
-    // Get month name and take first 3 characters
+    // Arabic months are written in full; English ones are cut to 3 letters
     if (isArabic) {
       const monthNames = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", 
                          "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
       const monthIndex = date.getMonth();
-      const shortMonth = monthNames[monthIndex].substring(0, 3);
-      return `${day} ${shortMonth} ${year}`;
+      return `${day} ${monthNames[monthIndex]} ${year}`;
     } else {
       const monthNames = ["January", "February", "March", "April", "May", "June",
                          "July", "August", "September", "October", "November", "December"];
