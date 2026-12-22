@@ -4,6 +4,9 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTheme } from "../../contexts/ThemeContext";
 import "./Header.css";
 
+// Home page sections that have a nav link, in page order
+const SECTIONS = ["home", "about", "skills", "services", "portfolio", "contact"];
+
 const Header = () => {
   const { t, i18n } = useTranslation();
   const { isDark, toggleTheme } = useTheme();
@@ -11,9 +14,34 @@ const Header = () => {
   const navigate = useNavigate();
   const headerRef = useRef(null);
 
+  const [Toggle, ShowMenu] = useState(false);
+  const [activeNav, setActiveNav] = useState(
+    location.pathname.startsWith("/blogs") ? "/blogs" : "#home"
+  );
+
   // Handle scroll with proper cleanup
   useEffect(() => {
+    // Highlight the section being read; the last one wins at the page bottom
+    const updateActiveSection = () => {
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      const line = window.innerHeight * 0.4;
+      const current = SECTIONS.filter((id) => {
+        const section = document.getElementById(id);
+        return section && section.getBoundingClientRect().top <= line;
+      }).pop();
+      if (atBottom) {
+        setActiveNav(`#${SECTIONS[SECTIONS.length - 1]}`);
+      } else if (current) {
+        setActiveNav(`#${current}`);
+      }
+    };
+
     const handleScroll = () => {
+      if (location.pathname === "/") {
+        updateActiveSection();
+      }
       if (headerRef.current) {
         if (window.scrollY >= 80) {
           headerRef.current.classList.add("scroll-header");
@@ -40,12 +68,7 @@ const Header = () => {
     return () => {
       window.removeEventListener("scroll", throttledScroll);
     };
-  }, []);
-
-  const [Toggle, ShowMenu] = useState(false);
-  const [activeNav, setActiveNav] = useState(
-    location.pathname.startsWith("/blogs") ? "/blogs" : "#home"
-  );
+  }, [location.pathname]);
 
   // Handle navigation for hash links
   const handleNavClick = (e, hash) => {
@@ -122,7 +145,7 @@ const Header = () => {
                     : "nav__link"
                 }
               >
-                <i className="uil uil-file-alt nav__icon"></i>
+                <i className="bx bx-badge-check nav__icon"></i>
                 {t("nav.skills")}
               </a>
             </li>
