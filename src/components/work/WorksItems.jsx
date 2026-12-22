@@ -17,14 +17,18 @@ const WorksItems = ({ item }) => {
           ))}
         </div>
       )}
-      <a
-        href={item.href}
-        className="work__button"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {t("portfolio.demo")} <i className="bx bx-right-arrow-alt work__button-icon"></i>
-      </a>
+      {item.href ? (
+        <a
+          href={item.href}
+          className="work__button"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t("portfolio.demo")} <i className="bx bx-right-arrow-alt work__button-icon"></i>
+        </a>
+      ) : (
+        <span className="work__unavailable">{t("portfolio.demoUnavailable")}</span>
+      )}
     </div>
   );
 };

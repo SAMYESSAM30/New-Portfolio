@@ -10,17 +10,17 @@
   },
   "home": {
     "title": "Samy Essam",
-    "subtitle": "Frontend Engineer",
-    "description": "Passionate Frontend Engineer crafting beautiful, responsive, and user-friendly web experiences. Transforming ideas into digital reality with modern technologies and best practices.",
+    "subtitle": "Senior Frontend Engineer",
+    "description": "Passionate Senior Frontend Engineer crafting beautiful, responsive, and user-friendly web experiences. Transforming ideas into digital reality with modern technologies and best practices.",
     "sayHello": "Say Hello"
   },
   "about": {
     "title": "About Me",
     "subtitle": "My Introduction",
-    "description": "I'm a passionate Frontend Engineer with over 3 years of experience building modern, responsive web applications. I specialize in React, Next.js, and creating seamless user experiences. My journey in web development has been driven by a love for clean code, innovative design, and solving complex problems with elegant solutions.",
+    "description": "I'm a passionate Senior Frontend Engineer with 4+ years of experience building modern, responsive web applications. I specialize in React, Next.js, and creating seamless user experiences. My journey in web development has been driven by a love for clean code, innovative design, and solving complex problems with elegant solutions.",
     "downloadCV": "Download CV",
     "experience": "Experience",
-    "experienceValue": "4 + Years Working",
+    "experienceValue": "4+ Years Working",
     "completed": "Completed",
     "completedValue": "10 + Projects",
     "support": "Support",
@@ -38,7 +38,7 @@
     "customWebDesign": {
       "title": "Custom Web Design",
       "viewMore": "View More",
-      "description": "Creating visually stunning and highly functional websites tailored to your brand. With over 3 years of experience, I deliver pixel-perfect designs that engage users and drive conversions.",
+      "description": "Creating visually stunning and highly functional websites tailored to your brand. With 4+ years of experience, I deliver pixel-perfect designs that engage users and drive conversions.",
       "items": {
         "item1": "Tailored designs to reflect your brand identity.",
         "item2": "Responsive layouts for seamless user experience.",
@@ -79,7 +79,7 @@
     "internshipDate": "Jan 2023 - Mar 2023",
     "bachelor": "bachelor's degree in MIS",
     "bachelorLocation": "Egy - Thebes Academy",
-    "bachelorDate": "2018 - 2020",
+    "bachelorDate": "2018 - 2022",
     "seniorFrontendDeveloperNHC": "Senior Frontend Engineer",
     "seniorFrontendDeveloperNHCLocation": "NHC Innovation - Remote",
     "seniorFrontendDeveloperNHCDate": "May 2024 - Present",
@@ -111,6 +111,7 @@
     "reactJs": "ReactJs",
     "nextJs": "NextJs",
     "demo": "Demo",
+    "demoUnavailable": "Demo not available",
     "projects": {
       "generalAuthority": "General Authority for Real Estate",
       "zeroDryTime": "Zero Dry Time",
@@ -119,17 +120,17 @@
       "travwareB2E": "TravWare B2E",
       "travwareB2C": "TravWare B2C",
       "hakahanaWebsite": "Hakahana WebSite",
-      "corsqool": "Corsqool"
+      "corsqool": "Cosqool"
     },
     "descriptions": {
-      "generalAuthority": "A comprehensive real estate services platform with advanced features and seamless user experience.",
-      "zeroDryTime": "Modern web application for zero dry time solutions with responsive design and intuitive interface.",
-      "syntrumSolutions": "Corporate website showcasing innovative solutions and services with modern design principles.",
-      "e2eCounty": "Full-featured county management system with robust functionality and elegant design.",
-      "travwareB2E": "Business-to-enterprise travel management platform with comprehensive booking and management features.",
-      "travwareB2C": "Consumer-focused travel booking platform with user-friendly interface and seamless experience.",
-      "hakahanaWebsite": "Creative website design with smooth animations and engaging user interactions.",
-      "corsqool": "Educational platform with interactive features and comprehensive course management system."
+      "generalAuthority": "Secure government platform for real estate brokerage services, with complex workflows, role-based access control, and API integrations. Built with Next.js, Redux Toolkit, and the DGA design system.",
+      "zeroDryTime": "Multi-regional service platform (UK/Egypt) with a booking system, operational dashboards, and scalable state management.",
+      "syntrumSolutions": "Modern corporate website built with React and MUI, using reusable components and optimized UI performance.",
+      "e2eCounty": "Corporate website and employee-management dashboard built on Next.js, with responsive design and a performance-focused frontend architecture.",
+      "travwareB2E": "Enterprise travel management system with workflow automation, a modular architecture, and full Jest unit-test coverage.",
+      "travwareB2C": "Customer-facing travel booking platform with dynamic booking flows, responsive UI, and SEO optimization.",
+      "hakahanaWebsite": "Responsive static corporate website built with Bootstrap and vanilla JavaScript, optimized for performance and cross-browser support.",
+      "corsqool": "Educational platform delivering online courses and learning modules, with responsive UI and optimized content rendering."
     }
   },
   "testimonials": {

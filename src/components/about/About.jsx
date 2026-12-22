@@ -10,7 +10,7 @@ const About = () => {
   const sectionRef = useRef(null);
 
   const handleDownloadCV = () => {
-    trackFileDownload("Samy Essam - Frontend Engineer.pdf");
+    trackFileDownload("Samy-Essam-Senior-Frontend-Engineer.pdf");
   };
 
   useEffect(() => {

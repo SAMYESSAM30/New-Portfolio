@@ -13,8 +13,8 @@ export const ProjectsData = [
     title: "portfolio.projects.generalAuthority",
     category: "NextJs",
     href: "https://eservicesredp.rega.gov.sa",
-    description: "portfolio.projects.descriptions.generalAuthority",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "React Query"],
+    description: "portfolio.descriptions.generalAuthority",
+    technologies: ["Next.js", "TypeScript", "Redux Toolkit", "DGA UI"],
   },
   {
     id: 1,
@@ -22,8 +22,8 @@ export const ProjectsData = [
     title: "portfolio.projects.zeroDryTime",
     category: "ReactJs",
     href: "https://zerodrytime.com/",
-    description: "portfolio.projects.descriptions.zeroDryTime",
-    technologies: ["React", "JavaScript", "CSS3", "Responsive Design"],
+    description: "portfolio.descriptions.zeroDryTime",
+    technologies: ["React", "Redux Toolkit"],
   },
   {
     id: 2,
@@ -31,8 +31,8 @@ export const ProjectsData = [
     title: "portfolio.projects.syntrumSolutions",
     category: "ReactJs",
     href: "https://syntrumsolutions.com/",
-    description: "portfolio.projects.descriptions.syntrumSolutions",
-    technologies: ["React", "JavaScript", "CSS3", "Netlify"],
+    description: "portfolio.descriptions.syntrumSolutions",
+    technologies: ["React", "MUI"],
   },
   {
     id: 3,
@@ -40,7 +40,7 @@ export const ProjectsData = [
     title: "portfolio.projects.e2eCounty",
     category: "NextJs",
     href: "https://e2ecounty.com/",
-    description: "portfolio.projects.descriptions.e2eCounty",
+    description: "portfolio.descriptions.e2eCounty",
     technologies: ["Next.js", "React", "TypeScript", "SSR"],
   },
   {
@@ -48,9 +48,9 @@ export const ProjectsData = [
     image: B2E,
     title: "portfolio.projects.travwareB2E",
     category: "NextJs",
-    href: "https://b2e.travware.com/",
-    description: "portfolio.projects.descriptions.travwareB2E",
-    technologies: ["Next.js", "React", "TypeScript", "API Integration"],
+    href: null, // b2e.travware.com is no longer online (404)
+    description: "portfolio.descriptions.travwareB2E",
+    technologies: ["Next.js", "React", "TypeScript", "Jest"],
   },
   {
     id: 5,
@@ -58,8 +58,8 @@ export const ProjectsData = [
     title: "portfolio.projects.travwareB2C",
     category: "NextJs",
     href: "https://dartstravelers.com/",
-    description: "portfolio.projects.descriptions.travwareB2C",
-    technologies: ["Next.js", "React", "TypeScript", "E-commerce"],
+    description: "portfolio.descriptions.travwareB2C",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
   },
   {
     id: 6,
@@ -67,8 +67,8 @@ export const ProjectsData = [
     title: "portfolio.projects.hakahanaWebsite",
     category: "vanillaJs",
     href: "https://samyessam30.github.io/Hakahana/",
-    description: "portfolio.projects.descriptions.hakahanaWebsite",
-    technologies: ["JavaScript", "HTML5", "CSS3", "GitHub Pages"],
+    description: "portfolio.descriptions.hakahanaWebsite",
+    technologies: ["JavaScript", "Bootstrap", "HTML5", "CSS3"],
   },
   {
     id: 8,
@@ -76,7 +76,7 @@ export const ProjectsData = [
     title: "portfolio.projects.corsqool",
     category: "vanillaJs",
     href: "https://www.cosqool.com/",
-    description: "portfolio.projects.descriptions.corsqool",
+    description: "portfolio.descriptions.corsqool",
     technologies: ["JavaScript", "HTML5", "CSS3", "Python Backend"],
   },
 ];
