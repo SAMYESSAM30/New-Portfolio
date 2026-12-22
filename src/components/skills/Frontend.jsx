@@ -1,16 +1,17 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import Reveal from "../motion/Reveal";
 
 const Frontend = () => {
   const { t } = useTranslation();
   return (
-    <div className="skills__content">
+    <Reveal effect="card" className="skills__content">
       <h3 className="skills__title">{t("skills.frontendDeveloper")}</h3>
       <div className="skills__box">
         <div className="skills__group">
           {Data1.map((item, index) => {
             return (
-              <div className="skills__data" key={index}>
+              <div className="skills__data" style={{ "--row": index }} key={index}>
                 {item.icon}
                 <div className="skills__names">
                   <h3 className="skills__name">
@@ -26,7 +27,7 @@ const Frontend = () => {
         <div className="skills__group">
           {Data2.map((item, index) => {
             return (
-              <div className="skills__data" key={index}>
+              <div className="skills__data" style={{ "--row": index }} key={index}>
                 {item.icon}
                 <div className="skills__names">
                   <h3 className="skills__name">
@@ -39,7 +40,7 @@ const Frontend = () => {
           })}
         </div>
       </div>
-    </div>
+    </Reveal>
   );
 };
 

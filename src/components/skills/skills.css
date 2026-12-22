@@ -52,6 +52,28 @@ body.dark-theme .skills__content {
   color: var(--text-color);
 }
 
+/* The skills fill in one by one after their card lands */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .skills__data {
+    transition: opacity 0.5s ease-out, translate 0.7s var(--ease-out);
+  }
+  [data-seen] .skills__data {
+    transition-delay: calc(0.25s + var(--row) * 70ms);
+  }
+  .skills__content:not([data-seen]) .skills__data {
+    opacity: 0;
+    translate: calc(var(--forward) * -1rem) 0;
+  }
+  .skills .bx-badge-check {
+    transition: rotate 0.8s var(--ease-out), scale 0.8s var(--ease-out);
+    transition-delay: calc(0.35s + var(--row) * 70ms);
+  }
+  .skills__content:not([data-seen]) .bx-badge-check {
+    rotate: -180deg;
+    scale: 0;
+  }
+}
+
 /*=============== BREAKPOINTS ===============*/
 /* For large devices */
 @media screen and (max-width: 992px) {
