@@ -16,7 +16,44 @@ import UILibraryImage from "../../assets/uiLibrary.webp";
 i18n.addResourceBundle("en", "translation", { blogs: { posts: postsEN } }, true);
 i18n.addResourceBundle("ar", "translation", { blogs: { posts: postsAR } }, true);
 
+// Text-only posts imported from LinkedIn: [id, date, LinkedIn activity id]
+const linkedInPosts = [
+  [31, "2026-12-22T10:00:17", "7541049963284357120"],
+  [30, "2026-12-20T09:30:07", "7540317595346841600"],
+  [29, "2026-12-15T09:30:44", "7538505812856451072"],
+  [28, "2026-09-13T14:00:09", "7504856441967517696"],
+  [27, "2026-09-08T10:00:02", "7502984075721449472"],
+  [26, "2026-09-03T13:00:29", "7501217548579868672"],
+  [25, "2026-08-30T14:20:01", "7499788010734133248"],
+  [24, "2026-08-05T15:15:08", "7490742185118683136"],
+  [23, "2026-07-30T15:00:20", "7488564134788395008"],
+  [22, "2026-07-25T13:00:01", "7486721917509414912"],
+  [21, "2026-07-19T11:00:22", "7484517479017320448"],
+  [20, "2026-07-14T11:00:30", "7482705574330085377"],
+  [19, "2026-07-09T16:00:22", "7480969099133566976"],
+  [18, "2026-07-01T10:01:50", "7477979766713831424"],
+  [17, "2026-06-23T14:00:20", "7475140683205562369"],
+  [16, "2026-06-16T20:00:02", "7472694489183236097"],
+  [15, "2026-06-13T20:04:43", "7471608504076861440"],
+  [14, "2026-06-12T06:33:54", "7471042068790796288"],
+  [13, "2026-04-11T21:16:02", "7448811118673862656"],
+].map(([id, date, activityId]) => ({
+  id,
+  titleKey: `blogs.posts.post${id}.title`,
+  excerptKey: `blogs.posts.post${id}.excerpt`,
+  fullContentKey: `blogs.posts.post${id}.fullContent`,
+  date,
+  categoryKey: `blogs.posts.post${id}.category`,
+  tagsKey: `blogs.posts.post${id}.tags`,
+  linkedinUrl: `https://www.linkedin.com/feed/update/urn:li:activity:${activityId}/`,
+  authorName: "Samy Essam",
+  authorPosition: "Senior Frontend Engineer",
+  authorCompany: "NHC Innovation",
+  authorImage: null,
+}));
+
 export const BlogData = [
+  ...linkedInPosts,
  
   {
     id: 5,

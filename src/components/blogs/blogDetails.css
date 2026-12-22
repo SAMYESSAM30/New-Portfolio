@@ -277,6 +277,14 @@ html[dir="rtl"] .blog-details__text ol {
   padding-right: 1.5rem;
 }
 
+.blog-details__text ul {
+  list-style: disc;
+}
+
+.blog-details__text ol {
+  list-style: decimal;
+}
+
 .blog-details__text li {
   margin-bottom: 0.5rem;
 }
@@ -315,6 +323,10 @@ html[dir="rtl"] .blog-details__text ol {
   border-radius: 0.5rem;
   overflow-x: auto;
   margin: 1rem 0;
+}
+
+.blog-details__text pre code {
+  padding: 0;
 }
 
 .blog-details__text blockquote {

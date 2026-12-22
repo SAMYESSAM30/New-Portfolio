@@ -108,5 +108,209 @@
       "Performance",
       "Optimization"
     ]
+  },
+  "post31": {
+    "title": "Your site scored 100 in Lighthouse? That doesn't mean users find it fast",
+    "excerpt": "Lighthouse measures under lab conditions: your device, your connection, one page, one time. But the real user might be: That's why there is a difference between: Lab Data: what you see in Lighthouse Field Data: what users actually…",
+    "fullContent": "<p>Lighthouse measures under lab conditions:<br>your device, your connection, one page, one time.</p><p>But the real user might be:</p><ul><li>on a mid-range phone that's 3 years old</li><li>on weak 4G</li><li>with 10 tabs open</li><li>and tapping a button while the page is still loading JavaScript</li></ul><p>That's why there is a difference between:<br>Lab Data: what you see in Lighthouse<br>Field Data: what users actually experience, and what Google relies on for Core Web Vitals</p><p>And when you work on large platforms used by everyone, not just people with the latest phone, that difference really shows.</p><p>3 things that actually matter:</p><ol><li>INP: does the page respond to a tap quickly? (it replaced FID in 2024)</li><li>The amount of JavaScript sent on first load, not just the images</li><li>Testing with 4x CPU throttling in DevTools</li></ol><p>Try opening your site on the cheapest phone in the house.<br>What you'll see is the experience of a large share of your users.</p><p>Do you measure performance with Lighthouse only, or do you have Real User Monitoring? 👇</p>",
+    "category": "Performance",
+    "tags": [
+      "Web Performance",
+      "Core Web Vitals",
+      "Next.js"
+    ]
+  },
+  "post30": {
+    "title": "A Senior Isn't the One With More Answers",
+    "excerpt": "A Senior isn't the one with more answers. It's the one who asks better questions before writing a line. The Junior takes the task and starts writing. The Senior starts with questions like:",
+    "fullContent": "<p>A Senior isn't the one with more answers.<br>It's the one who asks better questions before writing a line.</p><p>The Junior takes the task and starts writing.<br>The Senior starts with questions like:</p><ul><li>Who will use this feature, and on what device?</li><li>What happens if the API returns an error or is slow?</li><li>How many items could this data reach? 10 or 10,000?</li><li>Is there an existing component I can reuse?</li><li>If the requirement changes next month, what will break?</li></ul><p>These questions take 10 minutes.<br>But they save days of refactoring later.</p><p>And the nice part is that this isn't talent.<br>It's a habit, and anyone can learn it.</p><p>If you're a Junior or Mid:<br>before any task, write down 3 questions and try to answer them.<br>Two months later you'll find the way you think has changed.</p><p>It's also the difference that shows most in interviews.<br>Not who memorized more.<br>Who thinks before solving.</p><p>What question do you always ask before starting any task? 👇</p>",
+    "category": "Career",
+    "tags": [
+      "Software Engineering",
+      "Frontend",
+      "Career Growth"
+    ]
+  },
+  "post29": {
+    "title": "Remove half the useMemo in your project… it probably won't make a difference",
+    "excerpt": "And sometimes the code will end up cleaner and easier to debug. Most of us learned that useMemo and useCallback mean performance. So we started putting them on everything, just in case.",
+    "fullContent": "<p>And sometimes the code will end up cleaner and easier to debug.</p><p>Most of us learned that useMemo and useCallback mean performance.<br>So we started putting them on everything, just in case.</p><p>But every useMemo has a cost:</p><ul><li>React has to compare the dependencies on every render</li><li>The code becomes harder to read</li><li>And if the dependencies are wrong, you get bugs that are hard to find</li></ul><p>In many cases the calculation we memoize is cheaper than the comparison itself.</p><p>When does useMemo really matter?</p><ol><li>A genuinely heavy calculation (filter/sort over thousands of items)</li><li>An object or array passed to a component wrapped in memo</li><li>A value used in the dependencies of a useEffect</li></ol><p>Other than that? Measure first.<br>Open the React DevTools Profiler, see what re-renders and how long it takes, then decide.</p><p>Also, the React Compiler now handles memoization automatically in many cases, so manual memo needs a clear reason.</p><p>Performance isn't about adding optimizations.<br>Performance is knowing exactly where the slowness is.</p><p>Do you use useMemo by a rule, or just in case? 👇</p>",
+    "category": "React",
+    "tags": [
+      "React",
+      "Performance",
+      "Web Development"
+    ]
+  },
+  "post28": {
+    "title": "You don't get to know the real manager on quiet days… you get to know them in a crisis",
+    "excerpt": "As long as the sprint is moving, tasks are getting done, the client is happy, and production is up… everyone looks good. But the moment there's a production issue at 11 PM, or a deadline is hours away, or a client complains, or a big bug…",
+    "fullContent": "<p>As long as the sprint is moving, tasks are getting done, the client is happy, and production is up…</p><p>everyone looks good.</p><p>But the moment there's a production issue at 11 PM, or a deadline is hours away, or a client complains, or a big bug hits…</p><p>that's where real leadership shows.</p><p>There's a manager whose first question is:</p><p>“Who did this?”</p><p>And a manager whose first question is:</p><p>“What happened, and how do we fix it?”</p><p>The difference between them isn't just a way of speaking.</p><p>The difference is that one creates fear, and the other creates ownership.</p><p>Under pressure, a good manager calms the team down.</p><p>Breaks down the problem.</p><p>Sets priorities.</p><p>Removes blockers.</p><p>And makes sure everyone knows what they're responsible for.</p><p>Being calm doesn't mean you're not under pressure.</p><p>On the contrary, you might be the most pressured person in the room.</p><p>But the team doesn't need to see you falling apart.</p><p>The team needs to see that someone is in control of the situation.</p><p>And once the problem is solved, the most important phase begins:</p><p>Postmortem.</p><p>Not to find out who's at fault.</p><p>But to find out:</p><p>Why did the problem happen?</p><p>What process failed?</p><p>And how do we stop it from happening again?</p><p>Because the worst thing you can do after a production incident is close the ticket and carry on as if nothing happened.</p><p>The problem that got solved today can come back tomorrow.</p><p>Unless you learned from it.</p><p>Don’t build a team that hides mistakes. Build a team that learns from them.</p>",
+    "category": "Leadership",
+    "tags": [
+      "Leadership",
+      "Management",
+      "Teamwork"
+    ]
+  },
+  "post27": {
+    "title": "Don't treat everyone the same way",
+    "excerpt": "One of the most important things I learned in management: Fairness doesn't mean treating everyone the same way. Because, simply… people aren't alike.",
+    "fullContent": "<p>One of the most important things I learned in management:</p><p>Fairness doesn't mean treating everyone the same way.</p><p>Because, simply…</p><p>people aren't alike.</p><p>One person needs a lot of detail before they start.</p><p>Another only needs the goal and starts on their own.</p><p>One person needs constant follow-up.</p><p>And another, if you follow up every day, will feel you don't trust them.</p><p>One person is technically strong but needs to develop their communication.</p><p>And another is technically average but could be the best person to lead the team.</p><p>So a good manager needs to know:</p><p>Who needs guidance?<br>Who needs trust?<br>Who needs a challenge?<br>And who needs support?</p><p>But at the same time…</p><p>you need to hold everyone to the same standards.</p><p>The difference should be in how you manage the person,<br>not in how fairly you evaluate them.</p><p>Manage people individually.<br>But lead them fairly.</p>",
+    "category": "Leadership",
+    "tags": [
+      "Management",
+      "Leadership",
+      "Teamwork"
+    ]
+  },
+  "post26": {
+    "title": "AI and Junior Developers: Biggest Opportunity and Biggest Danger",
+    "excerpt": "I think AI and AI agents could be the biggest opportunity for junior developers… and at the same time the biggest danger to them. Especially for people who are just entering software development.",
+    "fullContent": "<p>I think AI and AI agents could be the biggest opportunity for junior developers… and at the same time the biggest danger to them.</p><p>Especially for people who are just entering software development.</p><p>Before, a junior had to understand the basics.</p><p>Write code by hand.</p><p>Sit with a bug for a long time.</p><p>Dig through the documentation.</p><p>Understand the error.</p><p>And try to figure out why one solution worked and another didn't.</p><p>Now things have changed completely.</p><p>You could still be learning JavaScript, open an AI tool and tell it:</p><p>“Build me an authentication system.”</p><p>Or:</p><p>“Write me an API.”</p><p>Or:</p><p>“Fix this bug.”</p><p>And in seconds you have working code.</p><p>The problem isn't AI.</p><p>The problem is when AI shortcuts the learning stage itself.</p><p>Because you can build a whole project without really understanding:</p><p>What is HTTP?</p><p>What's the difference between GET and POST?</p><p>How does the browser talk to the server?</p><p>What do authentication and authorization mean?</p><p>What happens when you send a request?</p><p>How does the database work?</p><p>What does async/await mean?</p><p>What are memory, the call stack and the event loop?</p><p>And why is this code faster or slower?</p><p>And the hardest part is that the code might actually work.</p><p>That's what makes it more dangerous.</p><p>Because the junior can get the feeling that they understand…</p><p>when in reality they know how to ask AI to do the thing, but not how to do it themselves.</p><p>And that shows the moment something unexpected happens.</p><p>The AI can't easily fix the problem.</p><p>Or the requirements change.</p><p>Or a production issue happens.</p><p>Or someone asks:</p><p>“Why did you choose this approach?”</p><p>At that point the problem isn't that you can't write the code.</p><p>The problem is that you can't think about the code.</p><p>I'm not against juniors using AI.</p><p>On the contrary.</p><p>I think a junior should use it from day one.</p><p>But in a different way.</p><p>Write the first solution yourself.</p><p>Try to understand the problem.</p><p>Debug it yourself.</p><p>Then let AI review it with you.</p><p>Ask it:</p><p>“What's wrong here?”</p><p>“What are the edge cases?”</p><p>“What are the trade-offs?”</p><p>“Why is this approach better?”</p><p>“Test my understanding of this concept.”</p><p>Because the goal isn't to write 1000 lines of code in two hours.</p><p>The goal is that two years from now you're a developer who understands those 1000 lines.</p><p>And AI won't make up for missing basics.</p><p>On the contrary…</p><p>the stronger AI gets, the more valuable understanding the basics becomes.</p><p>Because the future doesn't belong to the developer who writes code faster.</p><p>The future belongs to the developer who knows how to:</p><p>understand the problem → think → choose the approach → use AI → and review the result.</p><p>Not:</p><p>open AI → copy → paste → and say I'm a developer.</p>",
+    "category": "Career",
+    "tags": [
+      "AI",
+      "Career Growth",
+      "Software Engineering"
+    ]
+  },
+  "post25": {
+    "title": "The Biggest Mistake You Can Make as a Manager",
+    "excerpt": "The biggest mistake you can make as a manager is thinking that management means everything has to go through you. If every decision needs your approval, and you have to solve every problem yourself, and review every task yourself…",
+    "fullContent": "<p>The biggest mistake you can make as a manager is thinking that management means everything has to go through you.</p><p>If every decision needs your approval, and you have to solve every problem yourself, and review every task yourself…</p><p>then you're not managing a team,<br>you're creating a bottleneck for the team.</p><p>Real management is building a team that can move without waiting for you at every step.</p><p>Your role isn't to tell each person what to do.</p><p>Your role is to:</p><ul><li>Clarify the goal.</li><li>Set the expectations.</li><li>Provide the resources.</li><li>Remove the blockers.</li><li>And give people room to make decisions.</li></ul><p>And most importantly…</p><p>make people feel that the team's success isn't the manager's alone, it's theirs too.</p><p>A good manager isn't the one the team can't work without.</p><p>A good manager is the one whose team can work efficiently even when they're not there.</p>",
+    "category": "Leadership",
+    "tags": [
+      "Management",
+      "Leadership",
+      "Teamwork"
+    ]
+  },
+  "post24": {
+    "title": "The most delayed pull request… was the best code that entered the project",
+    "excerpt": "Everyone was in a hurry to finish the feature. But the reviewer kept reviewing the PR for two days. Every little while they'd open a discussion.",
+    "fullContent": "<p>Everyone was in a hurry to finish the feature.</p><p>But the reviewer kept reviewing the PR for two days.</p><p>Every little while they'd open a discussion.</p><p>Ask about the architecture.</p><p>Suggest an alternative.</p><p>Talk about scalability.</p><p>At the time we felt they were holding up the work.</p><p>Two months later we needed to add a new feature.</p><p>We discovered that this exact part was the only one where not a single line had changed.</p><p>All the additions were simple.</p><p>That's when I understood that code review isn't an approval stage.</p><p>It's the last chance to stop a problem before it lives with you for years.</p><p>The comments that annoy you today…</p><p>are most likely the ones that will save you bugs, refactoring and headaches later.</p><p>A real review doesn't hunt for mistakes.</p><p>It helps the whole team think better.</p>",
+    "category": "Software Engineering",
+    "tags": [
+      "Code Review",
+      "Software Engineering",
+      "Best Practices"
+    ]
+  },
+  "post23": {
+    "title": "The feature the client praised most… was the one we wrote the least code for",
+    "excerpt": "The plan was big. Microservices. Caching. Real-time updates. Background jobs. Everything was ready. Before we started, we asked the client a simple question:",
+    "fullContent": "<p>The plan was big.</p><p>Microservices.</p><p>Caching.</p><p>Real-time updates.</p><p>Background jobs.</p><p>Everything was ready.</p><p>Before we started, we asked the client a simple question:</p><p>“What problem are you trying to solve?”</p><p>We discovered that all they needed was a simple report.</p><p>We wrote it in two days.</p><p>And the client considered it the best feature we shipped.</p><p>That's when I understood that our job isn't to write the largest amount of code.</p><p>Our job is to solve the problem in the simplest way possible.</p><p>Software engineering isn't a contest in the number of files.</p><p>Nor in using the newest framework.</p><p>The real value is the user getting what they need quickly.</p><p>And the best code…</p><p>is often the code you never needed to write in the first place.</p>",
+    "category": "Software Engineering",
+    "tags": [
+      "Software Engineering",
+      "Best Practices"
+    ]
+  },
+  "post22": {
+    "title": "The person who knew the system best… was the biggest risk in the team",
+    "excerpt": "Any problem? Ask them. Any incident? They'll solve it. Any service? They understand it. At first we saw that as a success. Then they took a week off.",
+    "fullContent": "<p>Any problem?</p><p>Ask them.</p><p>Any incident?</p><p>They'll solve it.</p><p>Any service?</p><p>They understand it.</p><p>At first we saw that as a success.</p><p>Then they took a week off.</p><p>Everything stopped.</p><p>Nobody knew the flow.</p><p>Nobody understood why this decision was made.</p><p>Everyone was waiting for them to come back.</p><p>That's when I understood that having a hero in the team isn't an advantage.</p><p>It's a risk.</p><p>A strong team isn't the one with a genius in it.</p><p>A strong team is the one where knowledge is distributed.</p><p>Where there is documentation.</p><p>Where there is pair programming.</p><p>Where there is knowledge sharing.</p><p>And where people can cover for each other.</p><p>Because a system that depends on one person…</p><p>will fall the moment that person is away.</p>",
+    "category": "Leadership",
+    "tags": [
+      "Teamwork",
+      "Knowledge Sharing",
+      "Software Engineering"
+    ]
+  },
+  "post21": {
+    "title": "The developer who worked the most hours… was the one who finished the least work",
+    "excerpt": "Every day the first one in, and the last one out. Slack on all day. Lots of commits. Lots of meetings. And everyone thought they were the most productive.",
+    "fullContent": "<p>Every day the first one in, and the last one out.</p><p>Slack on all day.</p><p>Lots of commits.</p><p>Lots of meetings.</p><p>And everyone thought they were the most productive.</p><p>But when we looked at the last 3 months, we discovered that most of their time went into going back to fix problems that could have been prevented from the start.</p><p>Every feature took longer than expected.</p><p>And every sprint started by solving the problems of the sprint before it.</p><p>That's when I understood that being busy isn't productivity.</p><p>Productivity isn't measured in hours.</p><p>Or in the number of commits.</p><p>Or in the number of meetings.</p><p>Real productivity is reducing rework.</p><p>It's writing code people can understand 6 months later.</p><p>And making sure every decision today saves the team time tomorrow.</p><p>Sometimes the quietest developer in the team… is the one adding the most value.</p>",
+    "category": "Career",
+    "tags": [
+      "Productivity",
+      "Career Growth"
+    ]
+  },
+  "post20": {
+    "title": "The bug that was fixed in 10 minutes… cost us a week of work",
+    "excerpt": "Everyone was happy the problem was solved quickly. We made a hotfix, pushed it to production, and the client was back up and running. Days later, a bug started appearing somewhere else, then in a third place… and each time we discovered…",
+    "fullContent": "<p>Everyone was happy the problem was solved quickly. We made a hotfix, pushed it to production, and the client was back up and running.</p><p>Days later, a bug started appearing somewhere else, then in a third place… and each time we discovered that the first fix was treating the symptom, not the real cause.</p><p>We spent a full week tracing back through every place that was affected.</p><p>That's when I understood that the fastest fix isn't always the best fix.</p><p>Deadline pressure often makes us think about “putting out the fire”, while the real problem stays there under the surface.</p><p>A senior developer isn't the person who writes code faster.</p><p>It's the person who knows to ask:<br>“What is the root cause?”</p><p>Because fixing the cause once… is far cheaper than fixing the same problem ten times.</p><p>Every minute you spend understanding the problem… can save hours of debugging later.</p>",
+    "category": "Software Engineering",
+    "tags": [
+      "Debugging",
+      "Software Engineering",
+      "Best Practices"
+    ]
+  },
+  "post19": {
+    "title": "Every Developer Has an Old Version of Themselves",
+    "excerpt": "Every developer has an old version of themselves they try to avoid when they open their old code. Imagine opening a project you wrote a year ago… You look at the code of a simple function… and start reading it:",
+    "fullContent": "<p>Every developer has an old version of themselves they try to avoid when they open their old code.</p><p>Imagine opening a project you wrote a year ago…<br>You look at the code of a simple function… and start reading it:</p><pre dir=\"ltr\"><code>function getData() {\n  // fetch data somehow\n  // TODO: fix later\n  return null;\n}</code></pre><p>You go quiet for a few seconds… then say:<br>“What is this mess? And I actually thought this worked?”</p><p>And you laugh.</p><p>But the truth is this moment isn't embarrassing… it's clear proof that you've taken a big step forward.</p><p>Because it's natural that the more you grow, you become:</p><ul><li>calmer in your thinking</li><li>simpler in your solutions</li><li>smarter in your design choices</li></ul><p>The real problem isn't laughing at your old code…<br>The problem is opening it a year later and finding it looks exactly like today's.</p><p>Only then do you need to ask yourself:<br>Am I really growing… or standing in the same place?</p><p>Real growth in programming isn't being proud of your old version…<br>It's seeing it as a step you've already passed, not where you are now.</p>",
+    "category": "Career",
+    "tags": [
+      "Career Growth",
+      "Software Engineering"
+    ]
+  },
+  "post18": {
+    "title": "The Biggest Danger to Any Good Developer",
+    "excerpt": "The biggest danger to any good developer is tying their personal worth to their work When the feature succeeds, they're happy When the release breaks, they're crushed",
+    "fullContent": "<p>The biggest danger to any good developer</p><p>is tying their personal worth to their work</p><p>When the feature succeeds, they're happy</p><p>When the release breaks, they're crushed</p><p>When the PR is accepted, they're confident</p><p>And when it's rejected, they doubt themselves</p><p>Over time you discover that this is a very exhausting path</p><p>Because work, by nature, has success and failure</p><p>And you are much bigger than the last task you finished</p><p>And much bigger than the last bug you made</p>",
+    "category": "Career",
+    "tags": [
+      "Career Growth",
+      "Mindset"
+    ]
+  },
+  "post17": {
+    "title": "Every bug has a human story",
+    "excerpt": "Behind every bug there's someone who was in a hurry or someone who understood a requirement differently or someone who was trying to make a deadline",
+    "fullContent": "<p>Behind every bug</p><p>there's someone who was in a hurry</p><p>or someone who understood a requirement differently</p><p>or someone who was trying to make a deadline</p><p>or someone who made a logical decision with the information they had at the time</p><p>That's why</p><p>when a problem happens, mature teams</p><p>ask:</p><p>“What allowed the mistake to happen?”</p><p>not</p><p>“Who made the mistake?”</p><p>Because looking for someone to blame settles one situation</p><p>while looking for the cause prevents it from repeating</p>",
+    "category": "Software Engineering",
+    "tags": [
+      "Debugging",
+      "Teamwork",
+      "Software Engineering"
+    ]
+  },
+  "post16": {
+    "title": "The problem isn't that the manager asks “Are you done?”",
+    "excerpt": "The problem is that sometimes they ask the wrong question In software there's a big difference between: “Are you done?” and “What's blocking you?”",
+    "fullContent": "<p>The problem is that sometimes they ask the wrong question</p><p>In software</p><p>there's a big difference between:</p><p>“Are you done?” and “What's blocking you?”</p><p>The first question creates pressure</p><p>The second creates support</p><p>The first question focuses on the result</p><p>The second focuses on removing obstacles</p><p>And that's why</p><p>the best leaders I've met</p><p>weren't the people who gave the most orders</p><p>They were the people who removed the most obstacles from the team's path</p>",
+    "category": "Leadership",
+    "tags": [
+      "Management",
+      "Leadership",
+      "Teamwork"
+    ]
+  },
+  "post15": {
+    "title": "Most big technical problems don't start with a wrong decision…",
+    "excerpt": "They start with a very small sentence: “Let's finish now and fix it later.” A feature needs to be delivered? Do it quickly. A test needs to be written? Write it later.",
+    "fullContent": "<p>They start with a very small sentence:</p><p>“Let's finish now and fix it later.”</p><p>A feature needs to be delivered?<br>Do it quickly.</p><p>A test needs to be written?<br>Write it later.</p><p>Refactoring is needed?<br>Leave it for the right time.</p><p>Documentation is missing?<br>We'll do it later.</p><p>In that moment the decision looks logical.</p><p>Because the goal is to get the work done.</p><p>But the problem is that in projects, “later” usually never comes.</p><p>Every sprint is followed by another sprint.</p><p>Every feature is followed by another feature.</p><p>And every priority pushes back the one after it.</p><p>So temporary solutions gradually turn into a core part of the system.</p><p>And months later you discover that the team spends more time dealing with the problems caused by temporary decisions than it would have needed to solve them properly in the first place.</p><p>The solution isn't to stop development and build everything perfectly.</p><p>The solution is for every new task to include a part dedicated to paying off technical debt.</p><p>A small refactor.</p><p>An extra test.</p><p>Brief documentation.</p><p>A simple improvement in the architecture.</p><p>Small, continuous steps that keep the problem from growing.</p><p>Because technical debt doesn't disappear with time…</p><p>It grows with time.</p><p>And every day you postpone the fix, the cost of the fix goes up.</p><p>In software, the fastest route today isn't always the fastest route 6 months from now.</p>",
+    "category": "Software Engineering",
+    "tags": [
+      "Technical Debt",
+      "Software Engineering",
+      "Best Practices"
+    ]
+  },
+  "post14": {
+    "title": "The biggest illusion in software is that speed is always a good thing",
+    "excerpt": "We all love speed Finish features faster Close more tickets Ship the release before the due date Reach a higher velocity But after a few years in the field I discovered that the fastest way to slow a project down… is to rush too much",
+    "fullContent": "<p>We all love speed</p><p>Finish features faster<br>Close more tickets<br>Ship the release before the due date<br>Reach a higher velocity</p><p>But after a few years in the field I discovered that the fastest way to slow a project down… is to rush too much</p><p>Every shortcut you take today<br>you'll most likely come back and pay for later</p><p>The code that “just works”<br>will be a bug a month from now</p><p>The temporary solution<br>will be technical debt a few sprints later</p><p>And the decision made under pressure<br>will most likely take a whole team weeks to fix</p><p>The strange thing is that most of the disasters I've seen in projects weren't caused by a lack of experience</p><p>They were caused by rushing</p><p>Because pressure makes people focus on reaching the end…<br>not on the road itself</p><p>And in software, the road is the product</p>",
+    "category": "Software Engineering",
+    "tags": [
+      "Technical Debt",
+      "Software Engineering"
+    ]
+  },
+  "post13": {
+    "title": "What Changed in TypeScript 6, and What Might Break",
+    "excerpt": "If you don't know what happened in the TypeScript 6 update, let me tell you The new TypeScript 6 release isn't only about features… it's made to prepare you for a whole new stage",
+    "fullContent": "<p>If you don't know what happened in the TypeScript 6 update, let me tell you</p><p>The new TypeScript 6 release isn't only about features… it's made to prepare you for a whole new stage</p><p>Let me tell you what really changed + how you benefit + what might break for you</p><p>The most important updates:</p><h3>1) Default settings changed</h3><ul><li>strict is now on by default</li><li>moduleResolution is now ES Modules</li><li>target is now ES2025</li></ul><p>Meaning the code is safer… but less forgiving of mistakes</p><h3>2) ES2025 support + new APIs</h3><ul><li>es2025 support in the config</li><li>New types for APIs such as:</li><li>RegExp.escape</li><li>Map.getOrInsert</li><li>Temporal API</li></ul><p>How do you benefit?<br>You can use modern APIs without many hacks or polyfills</p><h3>3) Better type inference</h3><ul><li>Improved type inference, especially in:</li><li>generics</li><li>functions without this</li></ul><p>How do you benefit?</p><ul><li>less code</li><li>more accurate autocomplete</li></ul><h3>4) Better module system</h3><ul><li>subpath imports support</li><li>better compatibility with bundlers and Node</li></ul><p>How do you benefit?<br>import/export problems will drop a lot</p><h3>5) Cleanup + deprecation</h3><ul><li>removal of old behaviours</li><li>changes that pave the way for TypeScript 7</li></ul><p>And this is the most important point<br>This release is a “bridge” to the next version</p><p>The consequences (the important part):</p><p>If you just run the update and that's it:</p><h3>1) Sudden errors</h3><ul><li>because of the new strict mode</li><li>types that used to work → are now wrong</li></ul><h3>2) Problems in imports</h3><ul><li>especially if you're on old CommonJS</li></ul><h3>3) Your config breaks</h3><ul><li>the old tsconfig may become incompatible</li></ul><h3>4) Incompatible libraries</h3><ul><li>some packages don't support TS 6 yet</li></ul><p>How do you avoid the problems?</p><h3>1) Don't update all at once</h3><pre dir=\"ltr\"><code>npm install typescript@rc</code></pre><h3>2) Review your tsconfig</h3><ul><li>set target and module yourself</li><li>don't rely on the defaults</li></ul><h3>3) Turn on strict gradually</h3><pre dir=\"ltr\"><code>\"strict\": false</code></pre><p>then increase it step by step</p><h3>4) Review your imports</h3><ul><li>use ES Modules correctly</li><li>avoid mixing with CommonJS</li></ul><h3>5) Test before production</h3><ul><li>build + run + test</li></ul><p>The bottom line:<br>TypeScript 6 isn't just an update<br>it's cleanup + alignment for the future<br>It gives you:</p><ul><li>more safety</li><li>newer JavaScript support</li><li>better tooling</li></ul><p>But keep in mind:<br>if you use it wrong → it will break your project</p>",
+    "category": "JavaScript",
+    "tags": [
+      "TypeScript",
+      "JavaScript",
+      "Web Development"
+    ]
   }
 }
