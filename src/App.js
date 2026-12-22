@@ -6,6 +6,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import ErrorBoundary from "./components/errorBoundary/ErrorBoundary";
 import Home from "./pages/home";
 import ScrollManager from "./components/common/ScrollManager";
+import CursorTrail from "./components/motion/CursorTrail";
 import { initGA, trackPageView } from "./utils/analytics";
 
 // Split per route; the blog chunks are prefetched once the browser is idle
@@ -44,6 +45,7 @@ function App() {
         <Router>
           <PageTracker />
           <ScrollManager />
+          <CursorTrail />
           <Suspense fallback={<div className="page-loading" />}>
             <Routes>
               <Route path="/" element={<Home />} />
