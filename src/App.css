@@ -8,7 +8,7 @@
   --sat: 0%;
   --title-color: hsl(var(--hue), var(--sat), 20%);
   --title-color-dark: hsl(var(--hue), var(--sat), 0%);
-  --text-color: hsl(var(--hue), var(--sat), 46%);
+  --text-color: hsl(var(--hue), var(--sat), 40%);
   --body-color: hsl(var(--hue), var(--sat), 98%);
   --container-color: #fff;
   --error-color: #c62828;
@@ -25,7 +25,7 @@
   --normal-font-size: 1rem;
   --small-font-size: 0.875rem;
   --smaller-font-size: 0.813rem;
-  --tiny-font-size: 0.625rem;
+  --tiny-font-size: 0.75rem;
 
   /*========== Font weight ==========*/
   --font-normal: 400;
@@ -94,6 +94,11 @@ html {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* Cancels the 30px offset above, so links to a section stop at its final position */
+.section:not(.visible) {
+  scroll-margin-top: 30px;
 }
 
 .section.visible {
@@ -170,6 +175,11 @@ button {
   cursor: pointer;
   border: none;
   outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--title-color);
+  outline-offset: 3px;
 }
 
 /* Forward arrows point left in Arabic */
@@ -310,5 +320,24 @@ html[dir="rtl"] .container {
   html[dir="rtl"] .container {
     margin-left: var(--mb-1);
     margin-right: var(--mb-1);
+  }
+}
+
+/*=============== REDUCED MOTION ===============*/
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .section {
+    opacity: 1;
+    transform: none;
   }
 }

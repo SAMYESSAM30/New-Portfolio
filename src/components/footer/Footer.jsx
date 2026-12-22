@@ -29,6 +29,7 @@ const Footer = () => {
         <div className="footer__social">
           <a
             href="https://www.linkedin.com/in/samy-essam30/"
+            aria-label="LinkedIn"
             className="footer__social-link"
             target="_blank"
             rel="noreferrer"
@@ -37,6 +38,7 @@ const Footer = () => {
           </a>
           <a
             href="https://www.facebook.com/profile.php?id=100008369070405&mibextid=LQQJ4d"
+            aria-label="Facebook"
             className="footer__social-link"
             target="_blank"
             rel="noreferrer"
@@ -45,6 +47,7 @@ const Footer = () => {
           </a>
           <a
             href="https://github.com/SAMYESSAM30"
+            aria-label="GitHub"
             className="footer__social-link"
             target="_blank"
             rel="noreferrer"
