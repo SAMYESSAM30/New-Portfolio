@@ -11,6 +11,7 @@
   --text-color: hsl(var(--hue), var(--sat), 46%);
   --body-color: hsl(var(--hue), var(--sat), 98%);
   --container-color: #fff;
+  --error-color: #c62828;
 
   /*========== Font and typography ==========*/
   --body-font: "Poppins", sans-serif;
@@ -57,6 +58,7 @@ body.dark-theme {
   --text-color: hsl(var(--hue), var(--sat), 65%);
   --body-color: hsl(var(--hue), var(--sat), 12%);
   --container-color: hsl(var(--hue), var(--sat), 15%);
+  --error-color: #ff7b72;
 }
 
 /* Responsive typography */

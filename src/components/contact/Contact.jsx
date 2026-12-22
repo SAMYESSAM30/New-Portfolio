@@ -44,7 +44,7 @@ export const Contact = () => {
       </h2>
       <span className="section__subtitle">{t("contact.subtitle")}</span>
 
-      <div className="contact__container grid">
+      <div className="contact__container container grid">
         <div className="contact__content">
           <h3 className="contact__title">{t("contact.talkToMe")}</h3>
 
