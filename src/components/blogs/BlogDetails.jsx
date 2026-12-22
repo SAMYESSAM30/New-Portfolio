@@ -219,6 +219,8 @@ const BlogDetails = () => {
                 src={blog.image}
                 alt={title}
                 className="blog-details__image"
+                width={blog.imageWidth}
+                height={blog.imageHeight}
               />
             </div>
           )}

@@ -1,12 +1,12 @@
 // Blog Data - Using translation keys
 // All content is now stored in translation files (en/ar)
 
-import ReusabilityImage from "../../assets/Reusability.jpeg";
-import ReactImage from "../../assets/react.jpeg";
-import GitHubVsGitLabImage from "../../assets/GitHubVsGitLab.jpeg";
-import ESLintImage from "../../assets/ESLint.jpeg";
-import LazyLoadingImage from "../../assets/Lazy Loading.jpeg";
-import UILibraryImage from "../../assets/uiLibrary.jpeg";
+import ReusabilityImage from "../../assets/Reusability.webp";
+import ReactImage from "../../assets/react.webp";
+import GitHubVsGitLabImage from "../../assets/GitHubVsGitLab.webp";
+import ESLintImage from "../../assets/ESLint.webp";
+import LazyLoadingImage from "../../assets/lazyLoading.webp";
+import UILibraryImage from "../../assets/uiLibrary.webp";
 
 export const BlogData = [
  
@@ -20,6 +20,8 @@ export const BlogData = [
     tagsKey: "blogs.posts.post5.tags",
     linkedinUrl: "https://www.linkedin.com/in/samy-essam30/",
     image: ReusabilityImage,
+    imageWidth: 800,
+    imageHeight: 800,
     authorName: "Samy Essam",
     authorPosition: "Senior Frontend Engineer",
     authorCompany: "NHC Innovation",
@@ -35,6 +37,8 @@ export const BlogData = [
     tagsKey: "blogs.posts.post6.tags",
     linkedinUrl: "https://www.linkedin.com/in/samy-essam30/",
     image: ReactImage,
+    imageWidth: 800,
+    imageHeight: 402,
     authorName: "Samy Essam",
     authorPosition: "Senior Frontend Engineer",
     authorCompany: "NHC Innovation",
@@ -50,6 +54,8 @@ export const BlogData = [
     tagsKey: "blogs.posts.post7.tags",
     linkedinUrl: "https://www.linkedin.com/in/samy-essam30/",
     image: GitHubVsGitLabImage,
+    imageWidth: 800,
+    imageHeight: 800,
     authorName: "Samy Essam",
     authorPosition: "Senior Frontend Engineer",
     authorCompany: "NHC Innovation",
@@ -64,7 +70,9 @@ export const BlogData = [
     categoryKey: "blogs.posts.post8.category",
     tagsKey: "blogs.posts.post8.tags",
     linkedinUrl: "https://www.linkedin.com/in/samy-essam30/",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=400&fit=crop", // Module Federation متعلق بـ React/Webpack
+    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=400&fit=crop&auto=format&q=75", // Module Federation متعلق بـ React/Webpack
+    imageWidth: 800,
+    imageHeight: 400,
     authorName: "Samy Essam",
     authorPosition: "Senior Frontend Engineer",
     authorCompany: "NHC Innovation",
@@ -79,7 +87,9 @@ export const BlogData = [
     categoryKey: "blogs.posts.post9.category",
     tagsKey: "blogs.posts.post9.tags",
     linkedinUrl: "https://www.linkedin.com/in/samy-essam30/",
-    image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=400&fit=crop",
+    image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=400&fit=crop&auto=format&q=75",
+    imageWidth: 800,
+    imageHeight: 400,
     authorName: "Samy Essam",
     authorPosition: "Senior Frontend Engineer",
     authorCompany: "NHC Innovation",
@@ -95,6 +105,8 @@ export const BlogData = [
     tagsKey: "blogs.posts.post10.tags",
     linkedinUrl: "https://www.linkedin.com/in/samy-essam30/",
     image: UILibraryImage,
+    imageWidth: 800,
+    imageHeight: 565,
     authorName: "Samy Essam",
     authorPosition: "Senior Frontend Engineer",
     authorCompany: "NHC Innovation",
@@ -110,6 +122,8 @@ export const BlogData = [
     tagsKey: "blogs.posts.post11.tags",
     linkedinUrl: "https://www.linkedin.com/in/samy-essam30/",
     image: ESLintImage,
+    imageWidth: 398,
+    imageHeight: 233,
     authorName: "Samy Essam",
     authorPosition: "Senior Frontend Engineer",
     authorCompany: "NHC Innovation",
@@ -125,6 +139,8 @@ export const BlogData = [
     tagsKey: "blogs.posts.post12.tags",
     linkedinUrl: "https://www.linkedin.com/in/samy-essam30/",
     image: LazyLoadingImage,
+    imageWidth: 400,
+    imageHeight: 400,
     authorName: "Samy Essam",
     authorPosition: "Senior Frontend Engineer",
     authorCompany: "NHC Innovation",

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import AboutImg from "../../assets/about.jpeg";
+import AboutImg from "../../assets/about.webp";
 import CV from "../../assets/Samy-Essam-Senior-Frontend-Engineer.pdf";
 import Info from "./Info";
 import { trackFileDownload } from "../../utils/analytics";
@@ -44,7 +44,14 @@ const About = () => {
       <h2 className="section__title">{t("about.title")}</h2>
       <span className="section__subtitle">{t("about.subtitle")}</span>
       <div className="about__container container grid">
-        <img src={AboutImg} alt="About Img" className="about__img" />
+        <img
+          src={AboutImg}
+          alt="About Img"
+          className="about__img"
+          width={700}
+          height={948}
+          loading="lazy"
+        />
         <div className="about__data">
           <Info />
           <p className="about__description">

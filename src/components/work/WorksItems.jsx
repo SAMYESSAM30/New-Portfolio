@@ -5,7 +5,14 @@ const WorksItems = ({ item }) => {
   const { t } = useTranslation();
   return (
     <div className="work__card" key={item.id}>
-      <img src={item.image} alt={t(item.title)} className="work__img" />
+      <img
+        src={item.image}
+        alt={t(item.title)}
+        className="work__img"
+        width={800}
+        height={item.imageHeight}
+        loading="lazy"
+      />
       <h3 className="work__title">{t(item.title)}</h3>
       {item.description && (
         <p className="work__description">{t(item.description)}</p>

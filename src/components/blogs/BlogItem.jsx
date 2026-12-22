@@ -37,7 +37,14 @@ const BlogItem = ({ blog }) => {
     <article className="blog__card">
       {blog.image && (
         <div className="blog__image-container">
-          <img src={blog.image} alt={title} className="blog__image" />
+          <img
+            src={blog.image}
+            alt={title}
+            className="blog__image"
+            width={blog.imageWidth}
+            height={blog.imageHeight}
+            loading="lazy"
+          />
         </div>
       )}
       <div className="blog__content">
