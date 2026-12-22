@@ -1,5 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import Reveal from "../motion/Reveal";
 
 const Info = () => {
   const { t } = useTranslation();
@@ -25,11 +26,11 @@ const Info = () => {
     <div>
       <div className="about__info grid">
         {data.map((item, index) => (
-          <div key={index} className="about__box">
+          <Reveal key={index} effect="card" className="about__box">
             <div>{item.icon}</div>
             <h3 className="about__title">{item.title}</h3>
             <span className="about__subtitle">{item.subtitle}</span>
-          </div>
+          </Reveal>
         ))}
       </div>
     </div>
