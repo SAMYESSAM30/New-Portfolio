@@ -15,6 +15,9 @@ const BlogDetailsPage = lazy(() =>
 );
 const NotFound = lazy(() => import("./pages/notFound"));
 
+// تهيئة Google Analytics قبل أول render عشان تسبق أول page view
+initGA();
+
 // مكون لتتبع تغيير الصفحات
 function PageTracker() {
   const location = useLocation();
@@ -22,20 +25,13 @@ function PageTracker() {
   useEffect(() => {
     // تتبع عرض الصفحة عند تغيير المسار
     trackPageView(location.pathname + location.search);
-  }, [location]);
+  }, [location.pathname, location.search]);
 
   return null;
 }
 
 function App() {
   const { i18n } = useTranslation();
-
-  // تهيئة Google Analytics عند تحميل التطبيق
-  useEffect(() => {
-    initGA();
-    // تتبع الصفحة الأولى
-    trackPageView(window.location.pathname);
-  }, []);
 
   useEffect(() => {
     document.documentElement.dir = i18n.dir(i18n.language);
