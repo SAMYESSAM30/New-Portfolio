@@ -67,7 +67,8 @@ const BlogDetails = () => {
         });
       },
       {
-        threshold: 0.1,
+        // Any visible part counts: 10% of a long page can be taller than a phone screen
+        threshold: 0,
         rootMargin: '0px 0px -50px 0px',
       }
     );
