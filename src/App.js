@@ -32,9 +32,9 @@ function App() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.dir = i18n.language === "ar" ? "rtl" : "ltr";
+    document.documentElement.dir = i18n.dir(i18n.language);
     document.documentElement.lang = i18n.language;
-  }, [i18n.language]);
+  }, [i18n, i18n.language]);
 
   return (
     <ErrorBoundary>

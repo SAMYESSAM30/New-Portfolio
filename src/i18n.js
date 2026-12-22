@@ -20,6 +20,7 @@ i18n
   .init({
     resources,
     fallbackLng: 'en',
+    supportedLngs: ['en', 'ar'],
     debug: false,
     interpolation: {
       escapeValue: false,
@@ -27,6 +28,8 @@ i18n
     detection: {
       order: ['localStorage', 'navigator'],
       caches: ['localStorage'],
+      // Drop the region (ar-EG -> ar) so the rest of the app can compare against 'ar' / 'en'
+      convertDetectedLanguage: (lng) => lng.split(/[-_]/)[0].toLowerCase(),
     },
   });
 

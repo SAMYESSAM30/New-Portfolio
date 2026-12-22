@@ -3,26 +3,22 @@ import { useTranslation } from "react-i18next";
 
 const Data = () => {
   const { t } = useTranslation();
-  const [displayText, setDisplayText] = useState("");
   const fullText = t("home.subtitle");
-  const [isTyping, setIsTyping] = useState(true);
+  const [displayText, setDisplayText] = useState("");
+  const isTyping = displayText !== fullText;
 
+  // Restarts whenever the text changes, e.g. after switching language
   useEffect(() => {
-    if (!isTyping) return;
-    
-    let currentIndex = 0;
+    let length = 0;
+    setDisplayText("");
     const typingInterval = setInterval(() => {
-      if (currentIndex < fullText.length) {
-        setDisplayText(fullText.substring(0, currentIndex + 1));
-        currentIndex++;
-      } else {
-        setIsTyping(false);
-        clearInterval(typingInterval);
-      }
+      length += 1;
+      setDisplayText(fullText.slice(0, length));
+      if (length >= fullText.length) clearInterval(typingInterval);
     }, 100);
 
     return () => clearInterval(typingInterval);
-  }, [fullText, isTyping]);
+  }, [fullText]);
 
   return (
     <div className="home__data">
