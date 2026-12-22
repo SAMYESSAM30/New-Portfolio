@@ -7,6 +7,8 @@ import ErrorBoundary from "./components/errorBoundary/ErrorBoundary";
 import Home from "./pages/home";
 import Blogs from "./pages/blogs";
 import BlogDetailsPage from "./pages/blogDetails";
+import ScrollManager from "./components/common/ScrollManager";
+import NotFound from "./pages/notFound";
 import { initGA, trackPageView } from "./utils/analytics";
 
 // مكون لتتبع تغيير الصفحات
@@ -41,10 +43,12 @@ function App() {
       <ThemeProvider>
         <Router>
           <PageTracker />
+          <ScrollManager />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/blogs" element={<Blogs />} />
             <Route path="/blogs/:id" element={<BlogDetailsPage />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Router>
       </ThemeProvider>

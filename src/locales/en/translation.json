@@ -170,6 +170,11 @@
     "skills": "Skills",
     "copyright": "SamyEssam. All rights reserved"
   },
+  "notFound": {
+    "title": "Page not found",
+    "message": "The page you are looking for doesn't exist or has been moved.",
+    "backHome": "Back to Home"
+  },
   "blogs": {
     "title": "Blogs",
     "subtitle": "My Latest Posts",

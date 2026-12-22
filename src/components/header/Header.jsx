@@ -44,7 +44,7 @@ const Header = () => {
 
   const [Toggle, ShowMenu] = useState(false);
   const [activeNav, setActiveNav] = useState(
-    location.pathname === "/blogs" ? "/blogs" : "#home"
+    location.pathname.startsWith("/blogs") ? "/blogs" : "#home"
   );
 
   // Handle navigation for hash links
