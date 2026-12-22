@@ -34,14 +34,16 @@ const Works = () => {
       <div className="work__filter">
         {projectsNav.map((navItem, index) => {
           return (
-            <span
+            <button
+              type="button"
+              aria-pressed={active === index}
               onClick={() => handleClick(navItem, index)}
               key={index}
               className={`${active === index ? "active-work" : ""} work__item`}
               data-filter={navItem.name}
             >
               {t(navItem.key)}
-            </span>
+            </button>
           );
         })}
       </div>

@@ -1,28 +1,25 @@
 import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import SectionLink from "../common/SectionLink";
 
 const Data = () => {
   const { t } = useTranslation();
-  const [displayText, setDisplayText] = useState("");
   const fullText = t("home.subtitle");
-  const [isTyping, setIsTyping] = useState(true);
+  const [displayText, setDisplayText] = useState("");
+  const isTyping = displayText !== fullText;
 
+  // Restarts whenever the text changes, e.g. after switching language
   useEffect(() => {
-    if (!isTyping) return;
-    
-    let currentIndex = 0;
+    let length = 0;
+    setDisplayText("");
     const typingInterval = setInterval(() => {
-      if (currentIndex < fullText.length) {
-        setDisplayText(fullText.substring(0, currentIndex + 1));
-        currentIndex++;
-      } else {
-        setIsTyping(false);
-        clearInterval(typingInterval);
-      }
+      length += 1;
+      setDisplayText(fullText.slice(0, length));
+      if (length >= fullText.length) clearInterval(typingInterval);
     }, 100);
 
     return () => clearInterval(typingInterval);
-  }, [fullText, isTyping]);
+  }, [fullText]);
 
   return (
     <div className="home__data">
@@ -85,7 +82,7 @@ const Data = () => {
       <p className="home__description">
         {t("home.description")}{" "}
       </p>
-      <a href="#contact" className="button button--flex">
+      <SectionLink section="contact" className="button button--flex">
         {t("home.sayHello")}
         <svg
           className="button__icon"
@@ -104,7 +101,7 @@ const Data = () => {
             fill="var(--container-color)"
           ></path>
         </svg>
-      </a>
+      </SectionLink>
     </div>
   );
 };

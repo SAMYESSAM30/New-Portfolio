@@ -1,7 +1,3 @@
-/*=============== GOOGLE FONTS ===============*/
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Changa:wght@400;500;600;700&display=swap");
-
 /*=============== VARIABLES CSS ===============*/
 :root {
   --header-height: 3rem;
@@ -12,13 +8,14 @@
   --sat: 0%;
   --title-color: hsl(var(--hue), var(--sat), 20%);
   --title-color-dark: hsl(var(--hue), var(--sat), 0%);
-  --text-color: hsl(var(--hue), var(--sat), 46%);
+  --text-color: hsl(var(--hue), var(--sat), 40%);
   --body-color: hsl(var(--hue), var(--sat), 98%);
   --container-color: #fff;
+  --error-color: #c62828;
 
   /*========== Font and typography ==========*/
   --body-font: "Poppins", sans-serif;
-  --arabic-font: "Changa", sans-serif;
+  --arabic-font: "Changa Variable", sans-serif;
 
   /*.5rem = 8px | 1rem = 16px ...*/
   --big-font-size: 3.3rem;
@@ -28,7 +25,7 @@
   --normal-font-size: 1rem;
   --small-font-size: 0.875rem;
   --smaller-font-size: 0.813rem;
-  --tiny-font-size: 0.625rem;
+  --tiny-font-size: 0.75rem;
 
   /*========== Font weight ==========*/
   --font-normal: 400;
@@ -61,6 +58,7 @@ body.dark-theme {
   --text-color: hsl(var(--hue), var(--sat), 65%);
   --body-color: hsl(var(--hue), var(--sat), 12%);
   --container-color: hsl(var(--hue), var(--sat), 15%);
+  --error-color: #ff7b72;
 }
 
 /* Responsive typography */
@@ -87,11 +85,20 @@ html {
   scroll-behavior: smooth;
 }
 
+.page-loading {
+  min-height: 100vh;
+}
+
 /*=============== SCROLL ANIMATIONS ===============*/
 .section {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* Cancels the 30px offset above, so links to a section stop at its final position */
+.section:not(.visible) {
+  scroll-margin-top: 30px;
 }
 
 .section.visible {
@@ -168,6 +175,17 @@ button {
   cursor: pointer;
   border: none;
   outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--title-color);
+  outline-offset: 3px;
+}
+
+/* Forward arrows point left in Arabic */
+html[dir="rtl"] .uil-arrow-right,
+html[dir="rtl"] .bx-right-arrow-alt {
+  scale: -1 1;
 }
 
 img {
@@ -302,5 +320,24 @@ html[dir="rtl"] .container {
   html[dir="rtl"] .container {
     margin-left: var(--mb-1);
     margin-right: var(--mb-1);
+  }
+}
+
+/*=============== REDUCED MOTION ===============*/
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .section {
+    opacity: 1;
+    transform: none;
   }
 }

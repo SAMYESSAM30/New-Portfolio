@@ -1,3 +1,9 @@
+/* The hero is the first thing on screen: show it at once, without the scroll fade-in */
+.home.section {
+  opacity: 1;
+  transform: none;
+}
+
 .home__container {
   row-gap: 7rem;
 }
@@ -82,7 +88,7 @@ html[dir="rtl"] .home__subtitle::before {
 }
 
 .home__img {
-  background: url(../../assets//profile.jpg);
+  background: url(../../assets/profile.webp);
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -91,6 +97,8 @@ html[dir="rtl"] .home__subtitle::before {
   justify-self: center;
   width: 300px;
   height: 300px;
+  /* Same as the first keyframe, so it doesn't start as a square */
+  border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
   animation: profile__animate 8s ease-in-out infinite 1s;
 }
 

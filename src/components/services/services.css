@@ -6,7 +6,10 @@
 .services__content {
   position: relative;
   border: 1px solid rgba(0, 0, 0, 0.1);
-  padding: 6rem 0 2rem 2.5rem;
+  padding: 4rem 1.5rem 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   background-color: var(--container-color);
   border-radius: 1.25rem;
 }
@@ -16,7 +19,7 @@ body.dark-theme .services__content {
 }
 
 html[dir="rtl"] .services__content {
-  padding: 6rem 2.5rem 2rem 0;
+  padding: 4rem 2rem 2rem 1.5rem;
 }
 .services__icon {
   display: block;
@@ -30,12 +33,14 @@ html[dir="rtl"] .services__content {
   font-weight: var(--font-medium);
 }
 .services__button {
+  background: none;
   color: var(--title-color);
   font-size: var(--small-font-size);
   display: inline-flex;
   align-items: center;
   column-gap: 0.25rem;
   cursor: pointer;
+  margin-top: auto;
 }
 .services__button-icon {
   font-size: 1rem;
@@ -45,38 +50,52 @@ html[dir="rtl"] .services__content {
   transform: translateX(00.25rem);
 }
 
-html[dir="rtl"] .services__button:hover .services__button-icon {
-  transform: translateX(-0.25rem);
-}
 .services__modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  z-index: var(--z-modal);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 0 1rem;
-  opacity: 0;
-  visibility: hidden;
-  transition: 0.3s;
+  width: 500px;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  border: none;
+  border-radius: 1.5rem;
+  background-color: var(--container-color);
+  color: var(--text-color);
+  overflow-y: auto;
 }
 
-body.dark-theme .services__modal {
+.services__modal[open] {
+  animation: services-modal-in 0.3s;
+}
+
+.services__modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+body.dark-theme .services__modal::backdrop {
   background-color: rgba(0, 0, 0, 0.8);
 }
+
+@keyframes services-modal-in {
+  from {
+    opacity: 0;
+  }
+}
+
+html:has(.services__modal[open]) {
+  overflow: hidden;
+}
+
+.services__button:focus-visible,
+.services__modal-close:focus-visible {
+  outline: 2px solid var(--title-color);
+  outline-offset: 4px;
+}
 .services__model-content {
-  width: 500px;
   position: relative;
-  background-color: var(--container-color);
   padding: 4.5rem 2.5rem 2.5rem;
-  border-radius: 1.5rem;
 }
 .services__modal-close {
   position: absolute;
+  background: none;
   top: 1.5rem;
   right: 1.5rem;
   font-size: 1.5rem;
@@ -122,12 +141,6 @@ html[dir="rtl"] .services__modal-descirtion {
 .services__modal-info {
   font-size: var(--small-font-size);
 }
-/* Active Modal */
-.active-modal {
-  opacity: 1;
-  visibility: visible;
-}
-
 /*=============== BREAKPOINTS ===============*/
 /* For large devices */
 @media screen and (max-width: 992px) {
@@ -155,26 +168,16 @@ html[dir="rtl"] .services__modal-descirtion {
 
 @media screen and (max-width: 576px) {
   .services__container {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
+  }
+  .services__content,
+  html[dir="rtl"] .services__content {
+    padding: 1.5rem;
   }
   .services__model-content {
     padding: 4.5rem 1.5rem 2.5rem;
   }
   .services__modal-descirtion {
     padding: 0;
-  }
-}
-/* For small devices */
-@media screen and (max-width: 350px) {
-  .services__container {
-    grid-template-columns: max-content;
-  }
-  .services__content {
-    padding-right: 6rem;
-  }
-  
-  html[dir="rtl"] .services__content {
-    padding-right: 0;
-    padding-left: 6rem;
   }
 }

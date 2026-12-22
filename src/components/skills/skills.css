@@ -43,6 +43,10 @@ body.dark-theme .skills__content {
   line-height: 18px;
   display: grid;
 }
+/* Names such as .NET and C# keep their own direction, aligned with the page */
+.skills__name bdi {
+  justify-self: start;
+}
 .skills__level {
   font-size: var(--tiny-font-size);
   color: var(--text-color);

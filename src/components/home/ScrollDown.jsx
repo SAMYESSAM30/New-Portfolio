@@ -1,9 +1,12 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
+import SectionLink from "../common/SectionLink";
 
 const ScrollDown = () => {
+  const { t } = useTranslation();
   return (
     <div className="home__scroll">
-      <a href="#about" className="home__scroll-button button--flex">
+      <SectionLink section="about" className="home__scroll-button button--flex">
         <svg
           width="32px"
           height="32px"
@@ -39,9 +42,9 @@ const ScrollDown = () => {
             }}
           ></path>
         </svg>
-        <span className="home__scroll-name">Scroll Down</span>
+        <span className="home__scroll-name">{t("home.scrollDown")}</span>
         <i className="uil uil-arrow-down home__csroll-arrow"></i>
-      </a>
+      </SectionLink>
     </div>
   );
 };

@@ -43,7 +43,9 @@ export const Qualifcation = () => {
 
       <div className="qualifcation__container container">
         <div className="qualifcation__tabs">
-          <div
+          <button
+            type="button"
+            aria-pressed={toggleState === 1}
             className={
               toggleState === 1
                 ? "qualifcation__button qualifcation__active button--flex"
@@ -53,9 +55,11 @@ export const Qualifcation = () => {
           >
             <i className="uil uil-graduation-cap qualifcation__icon"></i>
             {t("qualification.education")}
-          </div>
+          </button>
 
-          <div
+          <button
+            type="button"
+            aria-pressed={toggleState === 2}
             className={
               toggleState === 2
                 ? "qualifcation__button qualifcation__active button--flex"
@@ -65,7 +69,7 @@ export const Qualifcation = () => {
           >
             <i className="uil uil-briefcase-alt qualifcation__icon"></i>
             {t("qualification.experience")}
-          </div>
+          </button>
         </div>
         {/* education */}
         <div className="qualifcation__sections">
@@ -86,7 +90,8 @@ export const Qualifcation = () => {
                   {t("qualification.internshipLocation")}
                 </span>
                 <div className="qualifcation__calender">
-                  <i className="uil uil-calendar-alt">{t("qualification.internshipDate")}</i>
+                  <i className="uil uil-calendar-alt" aria-hidden="true"></i>
+                  <span>{t("qualification.internshipDate")}</span>
                 </div>
               </div>
               <div>
@@ -109,7 +114,8 @@ export const Qualifcation = () => {
                   {t("qualification.bachelorLocation")}
                 </span>
                 <div className="qualifcation__calender">
-                  <i className="uil uil-calendar-alt">{t("qualification.bachelorDate")}</i>
+                  <i className="uil uil-calendar-alt" aria-hidden="true"></i>
+                  <span>{t("qualification.bachelorDate")}</span>
                 </div>
               </div>
             </div>
@@ -137,7 +143,8 @@ export const Qualifcation = () => {
                   {t("qualification.seniorFrontendDeveloperNHCLocation")}
                 </span>
                 <div className="qualifcation__calender">
-                  <i className="uil uil-calendar-alt">{t("qualification.seniorFrontendDeveloperNHCDate")}</i>
+                  <i className="uil uil-calendar-alt" aria-hidden="true"></i>
+                  <span>{t("qualification.seniorFrontendDeveloperNHCDate")}</span>
                 </div>
               </div>
             </div>
@@ -149,7 +156,8 @@ export const Qualifcation = () => {
                   {t("qualification.seniorFrontendDeveloperZeemLocation")}
                 </span>
                 <div className="qualifcation__calender">
-                  <i className="uil uil-calendar-alt">{t("qualification.seniorFrontendDeveloperZeemDate")}</i>
+                  <i className="uil uil-calendar-alt" aria-hidden="true"></i>
+                  <span>{t("qualification.seniorFrontendDeveloperZeemDate")}</span>
                 </div>
               </div>
               <div>
@@ -170,7 +178,8 @@ export const Qualifcation = () => {
                   {t("qualification.frontendDeveloperUpworkLocation")}
                 </span>
                 <div className="qualifcation__calender">
-                  <i className="uil uil-calendar-alt">{t("qualification.frontendDeveloperUpworkDate")}</i>
+                  <i className="uil uil-calendar-alt" aria-hidden="true"></i>
+                  <span>{t("qualification.frontendDeveloperUpworkDate")}</span>
                 </div>
               </div>
             </div>
@@ -182,7 +191,8 @@ export const Qualifcation = () => {
                   {t("qualification.frontendDeveloperCustomMindLocation")}
                 </span>
                 <div className="qualifcation__calender">
-                  <i className="uil uil-calendar-alt">{t("qualification.frontendDeveloperCustomMindDate")}</i>
+                  <i className="uil uil-calendar-alt" aria-hidden="true"></i>
+                  <span>{t("qualification.frontendDeveloperCustomMindDate")}</span>
                 </div>
               </div>
               <div>
@@ -203,7 +213,8 @@ export const Qualifcation = () => {
                   {t("qualification.frontendDeveloperE2ELocation")}
                 </span>
                 <div className="qualifcation__calender">
-                  <i className="uil uil-calendar-alt">{t("qualification.frontendDeveloperE2EDate")}</i>
+                  <i className="uil uil-calendar-alt" aria-hidden="true"></i>
+                  <span>{t("qualification.frontendDeveloperE2EDate")}</span>
                 </div>
               </div>
             </div>
@@ -215,7 +226,8 @@ export const Qualifcation = () => {
                   {t("qualification.frontendDeveloperSyntrumLocation")}
                 </span>
                 <div className="qualifcation__calender">
-                  <i className="uil uil-calendar-alt">{t("qualification.frontendDeveloperSyntrumDate")}</i>
+                  <i className="uil uil-calendar-alt" aria-hidden="true"></i>
+                  <span>{t("qualification.frontendDeveloperSyntrumDate")}</span>
                 </div>
               </div>
               <div>
@@ -236,7 +248,8 @@ export const Qualifcation = () => {
                   {t("qualification.netDeveloperLocation")}
                 </span>
                 <div className="qualifcation__calender">
-                  <i className="uil uil-calendar-alt">{t("qualification.netDeveloperDate")}</i>
+                  <i className="uil uil-calendar-alt" aria-hidden="true"></i>
+                  <span>{t("qualification.netDeveloperDate")}</span>
                 </div>
               </div>
             </div>

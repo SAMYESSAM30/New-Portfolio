@@ -60,9 +60,6 @@ body.dark-theme .contact__card {
   transform: translate(0.25rem);
 }
 
-html[dir="rtl"] .contact__button:hover .contact__button-icon {
-  transform: translate(-0.25rem);
-}
 .contact__form {
   width: 360px;
 }
@@ -117,13 +114,18 @@ html[dir="rtl"] .contact__form-tag {
 .contact__form-area textarea {
   resize: none;
 }
-.error {
-  color: red;
-  font-size: 0.8rem;
-  margin: 10px;
+/* The message belongs to the field above it, so it sits closer to that one */
+.contact__form-div:has(+ .contact__form-error) {
+  margin-bottom: 0.4rem;
 }
-.input-error {
-  border-color: red;
+.contact__form-error {
+  color: var(--error-color);
+  font-size: var(--small-font-size);
+  margin: 0 0.5rem 1.75rem;
+}
+.contact__form-input.input-error,
+body.dark-theme .contact__form-input.input-error {
+  border-color: var(--error-color);
 }
 
 /* For large devices */
@@ -148,10 +150,6 @@ html[dir="rtl"] .contact__form-tag {
 }
 
 @media screen and (max-width: 576px) {
-  .contact__container {
-    margin-left: 10px;
-    margin-right: 10px;
-  }
   .contact__info {
     grid-template-columns: 1fr;
   }
@@ -160,15 +158,7 @@ html[dir="rtl"] .contact__form-tag {
   }
 }
 
-/* For small devices */
-@media screen and (max-width: 350px) {
-  .contact__container {
-    margin-left: 10px;
-    margin-right: 0;
-  }
-  
-  html[dir="rtl"] .contact__container {
-    margin-left: 0;
-    margin-right: 10px;
-  }
+/* Reserves the form's space while its chunk loads */
+.contact__form-loading {
+  min-height: 480px;
 }

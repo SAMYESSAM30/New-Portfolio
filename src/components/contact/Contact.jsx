@@ -1,8 +1,10 @@
-import React, { useEffect, useRef } from "react";
+import React, { lazy, Suspense, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import ContectForm from "./ContectForm";
 import { trackExternalLink } from "../../utils/analytics";
 import "./contact.css";
+
+// Formik, Yup and the toasts load separately from the first paint
+const ContectForm = lazy(() => import("./ContectForm"));
 
 export const Contact = () => {
   const { t } = useTranslation();
@@ -42,7 +44,7 @@ export const Contact = () => {
       </h2>
       <span className="section__subtitle">{t("contact.subtitle")}</span>
 
-      <div className="contact__container grid">
+      <div className="contact__container container grid">
         <div className="contact__content">
           <h3 className="contact__title">{t("contact.talkToMe")}</h3>
 
@@ -97,7 +99,9 @@ export const Contact = () => {
         </div>
         <div className="contact__content">
           <h3 className="contact__title">{t("contact.writeMeYourProject")}</h3>
-          <ContectForm />
+          <Suspense fallback={<div className="contact__form-loading" />}>
+            <ContectForm />
+          </Suspense>
         </div>
       </div>
     </section>

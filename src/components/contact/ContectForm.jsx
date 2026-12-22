@@ -1,6 +1,5 @@
 import React, { useRef } from "react";
 import { useTranslation } from "react-i18next";
-import emailjs from "@emailjs/browser";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useFormik } from "formik";
@@ -12,12 +11,14 @@ const ContectForm = () => {
   const form = useRef();
 
   const sendEmail = (values, { resetForm }) => {
-    emailjs
-      .sendForm(
-        "service_lqf3yrg",
-        "template_7bpw1cc",
-        form.current,
-        "qExeYcru3nOSuO9Go"
+    import("@emailjs/browser")
+      .then(({ default: emailjs }) =>
+        emailjs.sendForm(
+          "service_lqf3yrg",
+          "template_7bpw1cc",
+          form.current,
+          "qExeYcru3nOSuO9Go"
+        )
       )
       .then((result) => {
         if (result.status === 200) {
@@ -63,7 +64,10 @@ const ContectForm = () => {
           </label>
           <input
             type="text"
+            id="name"
             name="name"
+            aria-invalid={Boolean(formik.touched.name && formik.errors.name)}
+            aria-describedby="name-error"
             className={`contact__form-input ${
               formik.touched.name && formik.errors.name ? "input-error" : ""
             }`}
@@ -74,7 +78,9 @@ const ContectForm = () => {
           />
         </div>
         {formik.touched.name && formik.errors.name ? (
-          <div className="error">{formik.errors.name}</div>
+          <div className="contact__form-error" id="name-error">
+            {formik.errors.name}
+          </div>
         ) : null}
         <div className="contact__form-div">
           <label htmlFor="email" className="contact__form-tag">
@@ -82,7 +88,10 @@ const ContectForm = () => {
           </label>
           <input
             type="email"
+            id="email"
             name="email"
+            aria-invalid={Boolean(formik.touched.email && formik.errors.email)}
+            aria-describedby="email-error"
             className={`contact__form-input ${
               formik.touched.email && formik.errors.email ? "input-error" : ""
             }`}
@@ -93,14 +102,19 @@ const ContectForm = () => {
           />
         </div>
         {formik.touched.email && formik.errors.email ? (
-          <div className="error">{formik.errors.email}</div>
+          <div className="contact__form-error" id="email-error">
+            {formik.errors.email}
+          </div>
         ) : null}
         <div className="contact__form-div contact__form-area">
           <label htmlFor="project" className="contact__form-tag">
             {t("contact.form.project")}
           </label>
           <textarea
+            id="project"
             name="project"
+            aria-invalid={Boolean(formik.touched.project && formik.errors.project)}
+            aria-describedby="project-error"
             cols="30"
             rows="10"
             className={`contact__form-input ${
@@ -115,7 +129,9 @@ const ContectForm = () => {
           ></textarea>
         </div>
         {formik.touched.project && formik.errors.project ? (
-          <div className="error">{formik.errors.project}</div>
+          <div className="contact__form-error" id="project-error">
+            {formik.errors.project}
+          </div>
         ) : null}
         <button type="submit" className="button button--flex">
           {t("contact.form.sendMessage")}

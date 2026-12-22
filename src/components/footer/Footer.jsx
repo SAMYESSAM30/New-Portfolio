@@ -1,5 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import SectionLink from "../common/SectionLink";
 import "./footer.css";
 const Footer = () => {
   const { t } = useTranslation();
@@ -9,25 +10,26 @@ const Footer = () => {
         <h1 className="footer__title">Samy</h1>
         <ul className="footer__list">
           <li>
-            <a href="#about" className="footer__link">
+            <SectionLink section="about" className="footer__link">
               {t("footer.about")}
-            </a>
+            </SectionLink>
           </li>
           <li>
-            <a href="#portfolio" className="footer__link">
+            <SectionLink section="portfolio" className="footer__link">
               {t("footer.projects")}
-            </a>
+            </SectionLink>
           </li>
           <li>
-            <a href="#skills" className="footer__link">
+            <SectionLink section="skills" className="footer__link">
               {t("footer.skills")}
-            </a>
+            </SectionLink>
           </li>
         </ul>
 
         <div className="footer__social">
           <a
-            href="https://www.linkedin.com/in/samy-essam-bb2411236/"
+            href="https://www.linkedin.com/in/samy-essam30/"
+            aria-label="LinkedIn"
             className="footer__social-link"
             target="_blank"
             rel="noreferrer"
@@ -36,6 +38,7 @@ const Footer = () => {
           </a>
           <a
             href="https://www.facebook.com/profile.php?id=100008369070405&mibextid=LQQJ4d"
+            aria-label="Facebook"
             className="footer__social-link"
             target="_blank"
             rel="noreferrer"
@@ -44,6 +47,7 @@ const Footer = () => {
           </a>
           <a
             href="https://github.com/SAMYESSAM30"
+            aria-label="GitHub"
             className="footer__social-link"
             target="_blank"
             rel="noreferrer"

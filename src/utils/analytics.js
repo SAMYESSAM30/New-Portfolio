@@ -7,7 +7,10 @@ const MEASUREMENT_ID = process.env.REACT_APP_GA_MEASUREMENT_ID || 'G-TD3HWBLFW8'
 // تهيئة Google Analytics
 export const initGA = () => {
   if (MEASUREMENT_ID && MEASUREMENT_ID !== 'G-XXXXXXXXXX') {
-    ReactGA.initialize(MEASUREMENT_ID);
+    // PageTracker sends every page view, so turn off gtag's automatic one
+    ReactGA.initialize(MEASUREMENT_ID, {
+      gtagOptions: { send_page_view: false },
+    });
     console.log('Google Analytics initialized with ID:', MEASUREMENT_ID);
   } else {
     console.warn('Google Analytics Measurement ID not found. Please set REACT_APP_GA_MEASUREMENT_ID in your .env file');
