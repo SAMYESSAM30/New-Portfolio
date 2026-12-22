@@ -141,6 +141,16 @@ html[dir="rtl"] .services__modal-descirtion {
 .services__modal-info {
   font-size: var(--small-font-size);
 }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .services__icon {
+    transition: scale 0.8s var(--ease-out) 0.3s, rotate 0.8s var(--ease-out) 0.3s;
+  }
+  .services__content:not([data-seen]) .services__icon {
+    scale: 0;
+    rotate: -90deg;
+  }
+}
+
 /*=============== BREAKPOINTS ===============*/
 /* For large devices */
 @media screen and (max-width: 992px) {

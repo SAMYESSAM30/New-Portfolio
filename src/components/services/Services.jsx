@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { useScrollAnimation } from "../../hooks/useScrollAnimation";
+import SectionHeading from "../motion/SectionHeading";
 import ServiceCard from "./ServiceCard";
 import "./services.css";
 
@@ -12,12 +12,10 @@ const SERVICES = [
 
 const Services = () => {
   const { t } = useTranslation();
-  const sectionRef = useScrollAnimation();
 
   return (
-    <section ref={sectionRef} className="services section" id="services">
-      <h2 className="section__title">{t("services.title")}</h2>
-      <span className="section__subtitle">{t("services.subtitle")}</span>
+    <section className="services section" id="services">
+      <SectionHeading title={t("services.title")} subtitle={t("services.subtitle")} />
       <div className="services__container container grid">
         {SERVICES.map((service) => (
           <ServiceCard key={service.name} {...service} />
