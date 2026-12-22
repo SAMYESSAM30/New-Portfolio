@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import SectionLink from "../common/SectionLink";
 import "./footer.css";
 const Footer = () => {
   const { t } = useTranslation();
@@ -10,19 +10,19 @@ const Footer = () => {
         <h1 className="footer__title">Samy</h1>
         <ul className="footer__list">
           <li>
-            <Link to="/#about" className="footer__link">
+            <SectionLink section="about" className="footer__link">
               {t("footer.about")}
-            </Link>
+            </SectionLink>
           </li>
           <li>
-            <Link to="/#portfolio" className="footer__link">
+            <SectionLink section="portfolio" className="footer__link">
               {t("footer.projects")}
-            </Link>
+            </SectionLink>
           </li>
           <li>
-            <Link to="/#skills" className="footer__link">
+            <SectionLink section="skills" className="footer__link">
               {t("footer.skills")}
-            </Link>
+            </SectionLink>
           </li>
         </ul>
 

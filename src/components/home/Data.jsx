@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import SectionLink from "../common/SectionLink";
 
 const Data = () => {
   const { t } = useTranslation();
@@ -81,7 +82,7 @@ const Data = () => {
       <p className="home__description">
         {t("home.description")}{" "}
       </p>
-      <a href="#contact" className="button button--flex">
+      <SectionLink section="contact" className="button button--flex">
         {t("home.sayHello")}
         <svg
           className="button__icon"
@@ -100,7 +101,7 @@ const Data = () => {
             fill="var(--container-color)"
           ></path>
         </svg>
-      </a>
+      </SectionLink>
     </div>
   );
 };

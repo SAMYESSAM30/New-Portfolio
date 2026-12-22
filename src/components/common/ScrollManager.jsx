@@ -6,7 +6,7 @@ const positions = new Map();
 
 /**
  * Restores the previous position on back/forward, scrolls to the section in
- * the URL hash, and starts every other navigation at the top of the page.
+ * the URL hash or navigation state, and starts every other navigation at the top of the page.
  */
 const ScrollManager = () => {
   const location = useLocation();
@@ -28,15 +28,18 @@ const ScrollManager = () => {
   // Layout effect: its cleanup runs before the old page leaves the DOM, while
   // window.scrollY is still that page's position
   useLayoutEffect(() => {
-    const { key, hash } = location;
+    const { key, hash, state } = location;
+    // Set by SectionLink; ignored on back/forward and reload
+    const section =
+      navigationType === "POP" ? hash.slice(1) : state?.section || hash.slice(1);
     const saved = navigationType === "POP" ? positions.get(key) : undefined;
 
     // "instant" overrides the global `scroll-behavior: smooth`
     if (saved !== undefined) {
       window.scrollTo({ top: saved, behavior: "instant" });
-    } else if (hash) {
+    } else if (section) {
       document
-        .getElementById(hash.slice(1))
+        .getElementById(section)
         ?.scrollIntoView({ behavior: "smooth" });
     } else if (navigationType !== "POP") {
       window.scrollTo({ top: 0, behavior: "instant" });
