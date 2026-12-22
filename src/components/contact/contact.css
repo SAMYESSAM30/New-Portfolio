@@ -172,3 +172,8 @@ html[dir="rtl"] .contact__form-tag {
     margin-right: 10px;
   }
 }
+
+/* Reserves the form's space while its chunk loads */
+.contact__form-loading {
+  min-height: 480px;
+}

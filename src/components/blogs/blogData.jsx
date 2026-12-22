@@ -1,5 +1,10 @@
 // Blog Data - Using translation keys
-// All content is now stored in translation files (en/ar)
+// Post content lives in locales/{en,ar}/posts.json. It is registered here so it
+// ships with the blog chunk instead of the home page bundle.
+
+import i18n from "../../i18n";
+import postsEN from "../../locales/en/posts.json";
+import postsAR from "../../locales/ar/posts.json";
 
 import ReusabilityImage from "../../assets/Reusability.webp";
 import ReactImage from "../../assets/react.webp";
@@ -7,6 +12,9 @@ import GitHubVsGitLabImage from "../../assets/GitHubVsGitLab.webp";
 import ESLintImage from "../../assets/ESLint.webp";
 import LazyLoadingImage from "../../assets/lazyLoading.webp";
 import UILibraryImage from "../../assets/uiLibrary.webp";
+
+i18n.addResourceBundle("en", "translation", { blogs: { posts: postsEN } }, true);
+i18n.addResourceBundle("ar", "translation", { blogs: { posts: postsAR } }, true);
 
 export const BlogData = [
  

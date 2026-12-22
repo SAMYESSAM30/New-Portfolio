@@ -83,6 +83,10 @@ html {
   scroll-behavior: smooth;
 }
 
+.page-loading {
+  min-height: 100vh;
+}
+
 /*=============== SCROLL ANIMATIONS ===============*/
 .section {
   opacity: 0;

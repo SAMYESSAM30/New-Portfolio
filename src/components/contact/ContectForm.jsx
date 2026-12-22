@@ -1,6 +1,5 @@
 import React, { useRef } from "react";
 import { useTranslation } from "react-i18next";
-import emailjs from "@emailjs/browser";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useFormik } from "formik";
@@ -12,12 +11,14 @@ const ContectForm = () => {
   const form = useRef();
 
   const sendEmail = (values, { resetForm }) => {
-    emailjs
-      .sendForm(
-        "service_lqf3yrg",
-        "template_7bpw1cc",
-        form.current,
-        "qExeYcru3nOSuO9Go"
+    import("@emailjs/browser")
+      .then(({ default: emailjs }) =>
+        emailjs.sendForm(
+          "service_lqf3yrg",
+          "template_7bpw1cc",
+          form.current,
+          "qExeYcru3nOSuO9Go"
+        )
       )
       .then((result) => {
         if (result.status === 200) {

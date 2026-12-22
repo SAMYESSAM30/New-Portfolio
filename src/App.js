@@ -1,15 +1,19 @@
 // App.js
-import React, { useEffect } from "react";
+import React, { lazy, Suspense, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import ErrorBoundary from "./components/errorBoundary/ErrorBoundary";
 import Home from "./pages/home";
-import Blogs from "./pages/blogs";
-import BlogDetailsPage from "./pages/blogDetails";
 import ScrollManager from "./components/common/ScrollManager";
-import NotFound from "./pages/notFound";
 import { initGA, trackPageView } from "./utils/analytics";
+
+// Split per route; the blog chunks are prefetched once the browser is idle
+const Blogs = lazy(() => import(/* webpackPrefetch: true */ "./pages/blogs"));
+const BlogDetailsPage = lazy(() =>
+  import(/* webpackPrefetch: true */ "./pages/blogDetails")
+);
+const NotFound = lazy(() => import("./pages/notFound"));
 
 // مكون لتتبع تغيير الصفحات
 function PageTracker() {
@@ -44,12 +48,14 @@ function App() {
         <Router>
           <PageTracker />
           <ScrollManager />
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/blogs" element={<Blogs />} />
-            <Route path="/blogs/:id" element={<BlogDetailsPage />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <Suspense fallback={<div className="page-loading" />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/blogs" element={<Blogs />} />
+              <Route path="/blogs/:id" element={<BlogDetailsPage />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
         </Router>
       </ThemeProvider>
     </ErrorBoundary>
