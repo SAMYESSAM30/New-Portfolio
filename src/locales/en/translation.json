@@ -12,7 +12,8 @@
     "title": "Samy Essam",
     "subtitle": "Senior Frontend Engineer",
     "description": "Passionate Senior Frontend Engineer crafting beautiful, responsive, and user-friendly web experiences. Transforming ideas into digital reality with modern technologies and best practices.",
-    "sayHello": "Say Hello"
+    "sayHello": "Say Hello",
+    "scrollDown": "Scroll Down"
   },
   "about": {
     "title": "About Me",
@@ -22,7 +23,7 @@
     "experience": "Experience",
     "experienceValue": "4+ Years Working",
     "completed": "Completed",
-    "completedValue": "10 + Projects",
+    "completedValue": "10+ Projects",
     "support": "Support",
     "supportValue": "Online 24/7"
   },

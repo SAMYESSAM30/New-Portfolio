@@ -4,7 +4,12 @@
   bottom: -20%;
   background-color: var(--title-color);
   opacity: 0.8;
-  padding: 0.3rem 0.5rem;
+  visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 0.4rem;
   z-index: var(--z-tooltip);
   transition: 0.4s;
@@ -24,6 +29,7 @@ html[dir="rtl"] .scrollup {
 }
 /* Show-scroll */
 .show-scroll {
+  visibility: visible;
   bottom: 3rem;
 }
 /*=============== BREAKPOINTS ===============*/
@@ -48,7 +54,8 @@ html[dir="rtl"] .scrollup {
 @media screen and (max-width: 992px) {
   .scrollup {
     right: 1.5rem;
-    padding: 0.25rem 0.4rem;
+    width: 2.5rem;
+    height: 2.5rem;
   }
   
   html[dir="rtl"] .scrollup {
