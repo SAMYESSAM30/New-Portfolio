@@ -278,10 +278,6 @@ body.dark-theme .blog__tag {
   transform: translateX(0.25rem);
 }
 
-html[dir="rtl"] .blog__button:hover .blog__button-icon {
-  transform: translateX(-0.25rem);
-}
-
 /*=============== BREAKPOINTS ===============*/
 /* For large devices */
 @media screen and (max-width: 992px) {

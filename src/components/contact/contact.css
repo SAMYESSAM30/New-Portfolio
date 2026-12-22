@@ -59,10 +59,6 @@ body.dark-theme .contact__card {
 .contact__button:hover .contact__button-icon {
   transform: translate(0.25rem);
 }
-
-html[dir="rtl"] .contact__button:hover .contact__button-icon {
-  transform: translate(-0.25rem);
-}
 .contact__form {
   width: 360px;
 }

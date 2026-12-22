@@ -170,6 +170,12 @@ button {
   outline: none;
 }
 
+/* Forward arrows point left in Arabic */
+html[dir="rtl"] .uil-arrow-right,
+html[dir="rtl"] .bx-right-arrow-alt {
+  scale: -1 1;
+}
+
 img {
   max-width: 100%;
   height: auto;
