@@ -161,25 +161,6 @@ const Header = () => {
           </ul>
           <ul className="nav__list grid">
             <li className="nav__item">
-              <Link
-                to="/blogs"
-                onClick={() => {
-                  setActiveNav("/blogs");
-                  ShowMenu(false);
-                }}
-                className={
-                  activeNav === "/blogs" || location.pathname === "/blogs"
-                    ? "nav__link active-link"
-                    : "nav__link"
-                }
-              >
-                <i className="uil uil-file-alt nav__icon"></i>
-                {t("nav.blogs")}
-              </Link>
-            </li>
-          </ul>
-          <ul className="nav__list grid">
-            <li className="nav__item">
               <a
                 href="#contact"
                 onClick={(e) => handleNavClick(e, "#contact")}
@@ -192,6 +173,25 @@ const Header = () => {
                 <i className="uil uil-message nav__icon"></i>
                 {t("nav.contact")}
               </a>
+            </li>
+          </ul>
+          <ul className="nav__list grid">
+            <li className="nav__item">
+              <Link
+                to="/blogs"
+                onClick={() => {
+                  setActiveNav("/blogs");
+                  ShowMenu(false);
+                }}
+                className={
+                  activeNav === "/blogs"
+                    ? "nav__link active-link"
+                    : "nav__link"
+                }
+              >
+                <i className="uil uil-file-alt nav__icon"></i>
+                {t("nav.blogs")}
+              </Link>
             </li>
           </ul>
           <button
