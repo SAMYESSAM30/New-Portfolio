@@ -113,9 +113,9 @@
     "title": "المشاريع",
     "subtitle": "أحدث الأعمال",
     "all": "الكل",
-    "vanillaJs": "فانيلا جي اس",
-    "reactJs": "رياكت جي اس",
-    "nextJs": "نكست جي اس",
+    "vanillaJs": "Vanilla JS",
+    "reactJs": "React",
+    "nextJs": "Next.js",
     "demo": "عرض",
     "demoUnavailable": "العرض غير متاح",
     "projects": {

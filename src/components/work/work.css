@@ -2,16 +2,18 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  column-gap: 0.75rem;
-  margin-bottom: var(--mb-2);
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin: 0 var(--mb-1-5) var(--mb-2);
 }
 .work__item {
   cursor: pointer;
+  background: none;
+  white-space: nowrap;
   color: var(--title-color);
   padding: 0.25rem 0.75rem;
   font-weight: var(--font-medium);
   border-radius: 0.5rem;
-  text-transform: capitalize;
 }
 .work__item:hover,
 .work__item.active {
@@ -29,6 +31,9 @@
   border: 1px solid rgba(0, 0, 0, 0.1);
   padding: 1.25rem;
   border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 body.dark-theme .work__card {
@@ -36,6 +41,10 @@ body.dark-theme .work__card {
 }
 .work__img {
   width: 100%;
+  /* Same frame for every screenshot, so the card titles line up */
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
   border-radius: 1rem;
   margin-bottom: var(--mb-1);
   transition: 1s;
@@ -87,8 +96,10 @@ body.dark-theme .work__tech-tag {
   align-items: center;
   column-gap: 0.25rem;
   cursor: pointer;
+  margin-top: auto;
 }
 .work__unavailable {
+  margin-top: auto;
   font-size: var(--small-font-size);
   opacity: 0.7;
 }

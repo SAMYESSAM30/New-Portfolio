@@ -112,10 +112,10 @@
   "portfolio": {
     "title": "Portfolio",
     "subtitle": "Most recent work",
-    "all": "all",
-    "vanillaJs": "vanillaJs",
-    "reactJs": "ReactJs",
-    "nextJs": "NextJs",
+    "all": "All",
+    "vanillaJs": "Vanilla JS",
+    "reactJs": "React",
+    "nextJs": "Next.js",
     "demo": "Demo",
     "demoUnavailable": "Demo not available",
     "projects": {
