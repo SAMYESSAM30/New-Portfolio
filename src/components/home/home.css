@@ -1,9 +1,3 @@
-/* The hero is the first thing on screen: show it at once, without the scroll fade-in */
-.home.section {
-  opacity: 1;
-  transform: none;
-}
-
 .home__container {
   row-gap: 7rem;
 }
@@ -41,6 +35,8 @@ html[dir="rtl"] .home__hand {
 }
 .home__subtitle {
   position: relative;
+  /* Keeps its line while the typed text is empty */
+  min-height: 1.6em;
   font-size: var(--h3-font-size);
   padding-left: 5.4rem;
   font-weight: var(--font-normal);
@@ -152,6 +148,65 @@ html[dir="rtl"] .home__scroll-name {
   font-size: 1.25rem;
   color: var(--title-color);
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .home__hand {
+    transform-origin: 70% 80%;
+    animation: hand-wave 1.6s ease-in-out 0.9s 2;
+  }
+
+  .home__social-icon {
+    animation: social-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .home__social-icon:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  .home__social-icon:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+
+  @keyframes hand-wave {
+    20%,
+    60% {
+      rotate: 18deg;
+    }
+    40%,
+    80% {
+      rotate: -12deg;
+    }
+  }
+
+  @keyframes social-in {
+    from {
+      opacity: 0;
+      translate: calc(var(--forward) * -1.5rem) 0;
+    }
+  }
+
+  /* The portrait drifts slower than the page and melts away */
+  @supports (animation-timeline: view()) {
+    .home__img {
+      animation-name: profile__animate, portrait-leave;
+      animation-duration: 8s, auto;
+      animation-timing-function: ease-in-out, linear;
+      animation-iteration-count: infinite, 1;
+      animation-delay: 1s, 0s;
+      animation-fill-mode: none, both;
+      animation-timeline: auto, scroll(root block);
+      animation-range: normal, 0px 70vh;
+    }
+
+    @keyframes portrait-leave {
+      to {
+        opacity: 0;
+        translate: 0 8rem;
+        scale: 0.75;
+        rotate: 12deg;
+      }
+    }
+  }
+}
+
 
 /*=============== BREAKPOINTS ===============*/
 /* For large devices */

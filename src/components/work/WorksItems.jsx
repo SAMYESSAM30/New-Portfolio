@@ -1,10 +1,15 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import Reveal from "../motion/Reveal";
 
 const WorksItems = ({ item }) => {
   const { t } = useTranslation();
   return (
-    <div className="work__card" key={item.id}>
+    <Reveal
+      effect="card"
+      className="work__card"
+      style={{ viewTransitionName: `project-${item.id}` }}
+    >
       <img
         src={item.image}
         alt={t(item.title)}
@@ -36,7 +41,7 @@ const WorksItems = ({ item }) => {
       ) : (
         <span className="work__unavailable">{t("portfolio.demoUnavailable")}</span>
       )}
-    </div>
+    </Reveal>
   );
 };
 

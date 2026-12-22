@@ -1,12 +1,13 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import Reveal from "../motion/Reveal";
 import SectionLink from "../common/SectionLink";
 import "./footer.css";
 const Footer = () => {
   const { t } = useTranslation();
   return (
     <footer className="footer">
-      <div className="footer__container container">
+      <Reveal className="footer__container container">
         <h1 className="footer__title">Samy</h1>
         <ul className="footer__list">
           <li>
@@ -59,7 +60,7 @@ const Footer = () => {
         <span className="footer__copy">
           &#169;{t("footer.copyright")}
         </span>
-      </div>
+      </Reveal>
     </footer>
   );
 };

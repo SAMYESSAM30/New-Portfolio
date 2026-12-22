@@ -1,6 +1,7 @@
 import React, { useId, useRef } from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
+import Reveal from "../motion/Reveal";
 
 const ITEM_KEYS = ["item1", "item2", "item3", "item4"];
 
@@ -18,7 +19,7 @@ const ServiceCard = ({ name, icon }) => {
   };
 
   return (
-    <div className="services__content">
+    <Reveal effect="card" className="services__content">
       <div>
         <i className={`uil ${icon} services__icon`} aria-hidden="true"></i>
         <h3 className="services__title">{t(`${key}.title`)}</h3>
@@ -36,7 +37,7 @@ const ServiceCard = ({ name, icon }) => {
         ></i>
       </button>
 
-      {/* showModal() uses the top layer, so the section's transform can't clip it */}
+      {/* showModal() uses the top layer, so the card's animation can't clip it */}
       <dialog
         ref={dialogRef}
         className="services__modal"
@@ -67,7 +68,7 @@ const ServiceCard = ({ name, icon }) => {
           </ul>
         </div>
       </dialog>
-    </div>
+    </Reveal>
   );
 };
 

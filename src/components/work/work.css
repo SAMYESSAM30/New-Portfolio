@@ -47,8 +47,9 @@ body.dark-theme .work__card {
   object-position: top;
   border-radius: 1rem;
   margin-bottom: var(--mb-1);
-  transition: 1s;
+  transition: filter 1s, transform 1s, clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
   filter: grayscale(100%);
+  clip-path: inset(0 round 1rem);
 }
 .work__img:hover {
   transform: scale(1.05);
@@ -117,6 +118,14 @@ body.dark-theme .work__tech-tag {
   background-color: var(--title-color);
   color: var(--container-color);
 }
+
+/* Screenshots are uncovered from the top as the card arrives */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .work__card:not([data-seen]) .work__img {
+    clip-path: inset(0 0 100% 0 round 1rem);
+  }
+}
+
 
 /*=============== BREAKPOINTS ===============*/
 /* For large devices */

@@ -1,5 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import Reveal from "../motion/Reveal";
 import { Link } from "react-router-dom";
 import "./blogs.css";
 
@@ -34,46 +35,48 @@ const BlogItem = ({ blog }) => {
   const tags = blog.tagsKey ? t(blog.tagsKey, { returnObjects: true }) : blog.tags || [];
 
   return (
-    <article className="blog__card">
-      {blog.image && (
-        <div className="blog__image-container">
-          <img
-            src={blog.image}
-            alt={title}
-            className="blog__image"
-            width={blog.imageWidth}
-            height={blog.imageHeight}
-            loading="lazy"
-          />
-        </div>
-      )}
-      <div className="blog__content">
-        <div className="blog__meta">
-          <span className="blog__date">
-            <i className="uil uil-calendar-alt"></i> {formatDate(blog.date)}
-          </span>
-          {category && (
-            <span className="blog__category">{category}</span>
-          )}
-        </div>
-        <h3 className="blog__title">{title}</h3>
-        <p className="blog__excerpt">{excerpt}</p>
-        {tags && tags.length > 0 && (
-          <div className="blog__tags">
-            {tags.map((tag, index) => (
-              <span key={index} className="blog__tag">{tag}</span>
-            ))}
+    <Reveal effect="card">
+      <article className="blog__card">
+        {blog.image && (
+          <div className="blog__image-container">
+            <img
+              src={blog.image}
+              alt={title}
+              className="blog__image"
+              width={blog.imageWidth}
+              height={blog.imageHeight}
+              loading="lazy"
+            />
           </div>
         )}
-        <Link
-          to={`/blogs/${blog.id}`}
-          className="blog__button"
-        >
-          {t("blogs.readMore")}{" "}
-          <i className="uil uil-arrow-right blog__button-icon"></i>
-        </Link>
-      </div>
-    </article>
+        <div className="blog__content">
+          <div className="blog__meta">
+            <span className="blog__date">
+              <i className="uil uil-calendar-alt"></i> {formatDate(blog.date)}
+            </span>
+            {category && (
+              <span className="blog__category">{category}</span>
+            )}
+          </div>
+          <h3 className="blog__title">{title}</h3>
+          <p className="blog__excerpt">{excerpt}</p>
+          {tags && tags.length > 0 && (
+            <div className="blog__tags">
+              {tags.map((tag, index) => (
+                <span key={index} className="blog__tag">{tag}</span>
+              ))}
+            </div>
+          )}
+          <Link
+            to={`/blogs/${blog.id}`}
+            className="blog__button"
+          >
+            {t("blogs.readMore")}{" "}
+            <i className="uil uil-arrow-right blog__button-icon"></i>
+          </Link>
+        </div>
+      </article>
+    </Reveal>
   );
 };
 

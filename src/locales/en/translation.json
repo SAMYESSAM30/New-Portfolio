@@ -11,6 +11,7 @@
   "home": {
     "title": "Samy Essam",
     "subtitle": "Senior Frontend Engineer",
+    "roles": ["Senior Frontend Engineer", "React & Next.js Developer", "React Native Developer"],
     "description": "Passionate Senior Frontend Engineer crafting beautiful, responsive, and user-friendly web experiences. Transforming ideas into digital reality with modern technologies and best practices.",
     "sayHello": "Say Hello",
     "scrollDown": "Scroll Down"

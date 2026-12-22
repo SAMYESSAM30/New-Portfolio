@@ -1,7 +1,5 @@
 .blog-details {
   padding: 1rem 0 2rem;
-  opacity: 1 !important;
-  transform: translateY(0) !important;
 }
 
 .blog-details__container {
@@ -506,6 +504,26 @@ html[dir="rtl"] .blog-details__linkedin-button i {
   margin-bottom: 1.5rem;
   text-align: center;
   color: var(--title-color);
+}
+
+/* Each paragraph comes into focus as it is reached; the text never leaves */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .blog-details__text > * {
+      animation-name: paragraph-in;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    @keyframes paragraph-in {
+      from {
+        opacity: 0.1;
+        translate: 0 1.5rem;
+      }
+    }
+  }
 }
 
 /*=============== BREAKPOINTS ===============*/

@@ -5,6 +5,8 @@
   left: 0;
   z-index: var(--z-fixed);
   background-color: var(--body-color);
+  /* Stays above the project cards while they move */
+  view-transition-name: header;
 }
 
 html[dir="rtl"] .header {
