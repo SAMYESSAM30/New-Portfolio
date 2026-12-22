@@ -14,8 +14,8 @@ export const Backend = () => {
                 {item.icon}
                 <div className="skills__names">
                   <h3 className="skills__name">
-                    {item.dataName}
-                    <span className="skills__level">{item.level}</span>
+                    <bdi>{item.dataName}</bdi>
+                    <span className="skills__level">{t(`skills.levels.${item.level}`)}</span>
                   </h3>
                 </div>
               </div>
@@ -30,8 +30,8 @@ export const Backend = () => {
                 {item.icon}
                 <div className="skills__names">
                   <h3 className="skills__name">
-                    {item.dataName}
-                    <span className="skills__level">{item.level}</span>
+                    <bdi>{item.dataName}</bdi>
+                    <span className="skills__level">{t(`skills.levels.${item.level}`)}</span>
                   </h3>
                 </div>
               </div>
@@ -50,17 +50,17 @@ const Data1 = [
   },
   {
     icon: <i className="bx bx-badge-check"></i>,
-    dataName: ".Net",
+    dataName: ".NET",
     level: "Basic",
   },
   {
     icon: <i className="bx bx-badge-check"></i>,
-    dataName: "Node Js",
+    dataName: "Node.js",
     level: "Basic",
   },
   {
     icon: <i className="bx bx-badge-check"></i>,
-    dataName: "Express Js",
+    dataName: "Express.js",
     level: "Basic",
   },
 ];
@@ -78,7 +78,7 @@ const Data2 = [
 
   {
     icon: <i className="bx bx-badge-check"></i>,
-    dataName: "Mango DB",
+    dataName: "MongoDB",
     level: "Basic",
   },
   {

@@ -30,7 +30,12 @@
     "title": "Skills",
     "subtitle": "My technical level",
     "frontendDeveloper": "Frontend Engineer",
-    "backendDeveloper": "Backend developer"
+    "backendDeveloper": "Backend Developer",
+    "levels": {
+      "Basic": "Basic",
+      "Intermediate": "Intermediate",
+      "Advanced": "Advanced"
+    }
   },
   "services": {
     "title": "Services",

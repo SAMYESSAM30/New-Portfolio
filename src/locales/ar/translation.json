@@ -30,7 +30,12 @@
     "title": "المهارات",
     "subtitle": "مستواي التقني",
     "frontendDeveloper": "مطور واجهات أمامية",
-    "backendDeveloper": "مطور خلفية"
+    "backendDeveloper": "مطور خلفية",
+    "levels": {
+      "Basic": "أساسي",
+      "Intermediate": "متوسط",
+      "Advanced": "متقدم"
+    }
   },
   "services": {
     "title": "الخدمات",

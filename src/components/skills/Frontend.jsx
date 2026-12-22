@@ -14,8 +14,8 @@ const Frontend = () => {
                 {item.icon}
                 <div className="skills__names">
                   <h3 className="skills__name">
-                    {item.dataName}
-                    <span className="skills__level">{item.level}</span>
+                    <bdi>{item.dataName}</bdi>
+                    <span className="skills__level">{t(`skills.levels.${item.level}`)}</span>
                   </h3>
                 </div>
               </div>
@@ -30,8 +30,8 @@ const Frontend = () => {
                 {item.icon}
                 <div className="skills__names">
                   <h3 className="skills__name">
-                    {item.dataName}
-                    <span className="skills__level">{item.level}</span>
+                    <bdi>{item.dataName}</bdi>
+                    <span className="skills__level">{t(`skills.levels.${item.level}`)}</span>
                   </h3>
                 </div>
               </div>
@@ -62,12 +62,12 @@ const Data1 = [
   },
   {
     icon: <i className="bx bx-badge-check"></i>,
-    dataName: "tailwind CSS",
+    dataName: "Tailwind CSS",
     level: "Intermediate",
   },
   {
     icon: <i className="bx bx-badge-check"></i>,
-    dataName: "MUI CSS",
+    dataName: "MUI",
     level: "Intermediate",
   },
 ];
@@ -89,7 +89,7 @@ const Data2 = [
   },
   {
     icon: <i className="bx bx-badge-check"></i>,
-    dataName: "Next Js",
+    dataName: "Next.js",
     level: "Intermediate",
   },
   {
