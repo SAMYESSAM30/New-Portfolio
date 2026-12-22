@@ -35,6 +35,7 @@
   "services": {
     "title": "Services",
     "subtitle": "What i offer",
+    "close": "Close",
     "customWebDesign": {
       "title": "Custom Web Design",
       "viewMore": "View More",

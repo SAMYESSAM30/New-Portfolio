@@ -35,6 +35,7 @@
   "services": {
     "title": "الخدمات",
     "subtitle": "ما أقدمه",
+    "close": "إغلاق",
     "customWebDesign": {
       "title": "تصميم مواقع مخصصة",
       "viewMore": "عرض المزيد",

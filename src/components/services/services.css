@@ -30,6 +30,7 @@ html[dir="rtl"] .services__content {
   font-weight: var(--font-medium);
 }
 .services__button {
+  background: none;
   color: var(--title-color);
   font-size: var(--small-font-size);
   display: inline-flex;
@@ -49,34 +50,51 @@ html[dir="rtl"] .services__button:hover .services__button-icon {
   transform: translateX(-0.25rem);
 }
 .services__modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  z-index: var(--z-modal);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 0 1rem;
-  opacity: 0;
-  visibility: hidden;
-  transition: 0.3s;
+  width: 500px;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  border: none;
+  border-radius: 1.5rem;
+  background-color: var(--container-color);
+  color: var(--text-color);
+  overflow-y: auto;
 }
 
-body.dark-theme .services__modal {
+.services__modal[open] {
+  animation: services-modal-in 0.3s;
+}
+
+.services__modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+body.dark-theme .services__modal::backdrop {
   background-color: rgba(0, 0, 0, 0.8);
 }
+
+@keyframes services-modal-in {
+  from {
+    opacity: 0;
+  }
+}
+
+html:has(.services__modal[open]) {
+  overflow: hidden;
+}
+
+.services__button:focus-visible,
+.services__modal-close:focus-visible {
+  outline: 2px solid var(--title-color);
+  outline-offset: 4px;
+}
 .services__model-content {
-  width: 500px;
   position: relative;
-  background-color: var(--container-color);
   padding: 4.5rem 2.5rem 2.5rem;
-  border-radius: 1.5rem;
 }
 .services__modal-close {
   position: absolute;
+  background: none;
   top: 1.5rem;
   right: 1.5rem;
   font-size: 1.5rem;
@@ -122,12 +140,6 @@ html[dir="rtl"] .services__modal-descirtion {
 .services__modal-info {
   font-size: var(--small-font-size);
 }
-/* Active Modal */
-.active-modal {
-  opacity: 1;
-  visibility: visible;
-}
-
 /*=============== BREAKPOINTS ===============*/
 /* For large devices */
 @media screen and (max-width: 992px) {
