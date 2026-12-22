@@ -1,0 +1,218 @@
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Elements enter through [data-seen], set by observer.js, and leave with the
+   scroll itself. Without this block everything is simply visible, which is what
+   print and reduced motion get. Only the individual translate / scale / rotate
+   properties are used, so hover effects can keep `transform`. */
+/* Elements that slide in from the side must not widen the page.
+   "clip" (unlike "hidden") creates no scroll container, so view() still follows the page */
+#root {
+  overflow-x: clip;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root {
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --forward: 1;
+    --covered-top: 72px; /* fixed header */
+  }
+
+  html[dir="rtl"] {
+    --forward: -1;
+  }
+
+  /*=============== ENTER ===============*/
+  [data-reveal] {
+    transition: opacity 0.4s ease-out, translate 0.5s ease-out,
+      scale 0.5s ease-out, rotate 0.5s ease-out, filter 0.4s ease-out;
+  }
+
+  [data-reveal][data-seen="in"] {
+    transition-duration: 0.7s, 1s, 1s, 1s, 0.7s;
+    transition-timing-function: ease-out, var(--ease-out), var(--ease-out),
+      var(--ease-out), ease-out;
+    transition-delay: calc(var(--order, 0) * 80ms);
+  }
+
+  [data-reveal]:not([data-seen], [data-reveal="title"], [data-reveal="photo"], [data-reveal="still"]) {
+    opacity: 0;
+    translate: 0 2.5rem;
+  }
+
+  [data-reveal="card"]:not([data-seen]) {
+    translate: 0 4rem;
+    scale: 0.92;
+    rotate: calc(var(--forward) * 2deg);
+  }
+
+  [data-reveal="start"]:not([data-seen]) {
+    translate: calc(var(--forward) * -3rem) 0;
+  }
+
+  [data-reveal="end"]:not([data-seen]) {
+    translate: calc(var(--forward) * 3rem) 0;
+  }
+
+  [data-reveal="blur"]:not([data-seen]) {
+    translate: 0 0.75rem;
+    filter: blur(8px);
+  }
+
+  /* Titles: the pieces rise from behind an invisible edge */
+  .split__word {
+    display: inline-block;
+    white-space: nowrap;
+    overflow: clip;
+    /* Room for Arabic marks and descenders inside the clipped box */
+    padding-block: 0.25em;
+    margin-block: -0.25em;
+    vertical-align: bottom;
+  }
+
+  .split__piece {
+    display: inline-block;
+    transition: translate 0.4s ease-in, rotate 0.4s ease-in;
+  }
+
+  [data-seen] .split__piece {
+    transition: translate 0.9s var(--ease-out), rotate 0.9s var(--ease-out);
+    transition-delay: calc(var(--i) * 35ms);
+  }
+
+  html[dir="rtl"] [data-seen] .split__piece {
+    transition-delay: calc(var(--i) * 120ms);
+  }
+
+  [data-reveal]:not([data-seen]) .split__piece {
+    translate: 0 125%;
+    rotate: 12deg;
+  }
+
+  /* Photos open like a curtain while the picture settles into place */
+  [data-reveal="photo"] {
+    transition: clip-path 1.2s var(--ease-out);
+    clip-path: inset(0 round 1.5rem);
+  }
+
+  [data-reveal="photo"]:not([data-seen]) {
+    clip-path: inset(100% 0 0 0 round 1.5rem);
+  }
+
+  /*=============== LEAVE ===============*/
+  /* Longhands on purpose: the minifier sorts declarations, and an `animation`
+     shorthand placed after `animation-timeline` would reset it */
+  /* Browsers without scroll timelines replay the entrance on the way back */
+  @supports not (animation-timeline: view()) {
+    [data-reveal][data-seen="above"]:not([data-reveal="still"], [data-reveal="photo"]) {
+      opacity: 0;
+      translate: 0 -1.5rem;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    [data-reveal]:not([data-reveal="still"]) {
+      animation-name: motion-leave;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+      animation-timeline: view(block var(--covered-top) 0px);
+      animation-range: exit 15% exit 100%;
+    }
+
+    /* Low lines of text are gone in a few pixels, so they start earlier */
+    [data-reveal="title"],
+    [data-reveal="blur"] {
+      animation-name: motion-leave-text;
+      animation-range: exit -60% exit 60%;
+    }
+
+    @keyframes motion-leave {
+      to {
+        opacity: 0;
+        scale: 0.9;
+      }
+    }
+
+    @keyframes motion-leave-text {
+      to {
+        opacity: 0;
+        filter: blur(6px);
+        letter-spacing: 0.15em;
+      }
+    }
+
+    html[dir="rtl"] [data-reveal="title"],
+    html[dir="rtl"] [data-reveal="blur"] {
+      animation-name: motion-leave-text-joined;
+    }
+
+    /* Arabic letters must not be spaced apart */
+    @keyframes motion-leave-text-joined {
+      to {
+        opacity: 0;
+        filter: blur(6px);
+      }
+    }
+
+    /* Words light up between the bottom and the middle of the screen */
+    [data-reveal="scrub"] {
+      view-timeline: --scrub block;
+    }
+
+    .scrub__word {
+      animation-name: scrub-word;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --scrub;
+      animation-range: cover calc(10% + var(--at) * 22%)
+        cover calc(16% + var(--at) * 22%);
+    }
+
+    @keyframes scrub-word {
+      from {
+        opacity: 0.12;
+      }
+    }
+
+    /* Reading progress along the header's edge */
+    .header::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background-color: var(--title-color);
+      transform-origin: left;
+      animation-name: reading-progress;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root block);
+    }
+
+    html[dir="rtl"] .header::after {
+      transform-origin: right;
+    }
+
+    @keyframes reading-progress {
+      from {
+        transform: scaleX(0);
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  /* The header moves to the bottom of the screen */
+  :root {
+    --covered-top: 0px;
+  }
+
+  .header::after {
+    inset: 0 0 auto;
+  }
+}
