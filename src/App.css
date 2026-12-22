@@ -89,23 +89,6 @@ html {
   min-height: 100vh;
 }
 
-/*=============== SCROLL ANIMATIONS ===============*/
-.section {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-/* Cancels the 30px offset above, so links to a section stop at its final position */
-.section:not(.visible) {
-  scroll-margin-top: 30px;
-}
-
-.section.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 body,
 button,
 input,
@@ -334,10 +317,5 @@ html[dir="rtl"] .container {
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-
-  .section {
-    opacity: 1;
-    transform: none;
   }
 }
