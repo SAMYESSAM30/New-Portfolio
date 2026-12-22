@@ -1,3 +1,9 @@
+/* The hero is the first thing on screen: show it at once, without the scroll fade-in */
+.home.section {
+  opacity: 1;
+  transform: none;
+}
+
 .home__container {
   row-gap: 7rem;
 }

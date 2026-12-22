@@ -97,7 +97,6 @@ src/
 │   ├── footer/          # Footer component
 │   ├── header/          # Navigation header
 │   ├── home/            # Home/hero section
-│   ├── loading/         # Loading screen
 │   ├── qualifcation/    # Qualifications/experience
 │   ├── scrollUp/        # Scroll to top button
 │   ├── services/        # Services section
